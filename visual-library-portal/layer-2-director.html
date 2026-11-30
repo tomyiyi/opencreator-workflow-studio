@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L2 导演规则层 · 视觉参考库私人门户</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">Visual Reference Library</span>
+        <span class="priv-badge">LAYER 02 · 导演规则层</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">四层总览首页</a>
+        <a href="layer-1-assets.html">L1 资产参考层</a>
+        <a class="active" href="layer-2-director.html">L2 导演规则层</a>
+        <a href="layer-3-engines.html">L3 生产引擎层</a>
+        <a href="layer-4-delivery.html">L4 门禁交付层</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">LAYER 02 · 工艺宪法与单一真相源</div>
+        <h1>导演规则层：18 条硬门禁、6 步交接与 4 维行为铁律</h1>
+        <p>所有口径唯一来自 3TB <code>06-大脑/contracts/metrics.json</code>（离线自动回退 M5 <code>metrics_snapshot.json</code>），由 <code>jianying_svip/metrics.py</code> 统一供稿。</p>
+      </div>
+      <div class="ext-links">
+        <a class="btn" href="layer-1-assets.html">← 上一层 L1</a>
+        <a class="btn" href="lib/index.html#tab=检查清单">在私人库中勾选 18 条检查清单</a>
+        <a class="btn primary" href="layer-3-engines.html">下一层 L3 生产引擎 →</a>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card t-l2">
+        <span class="pill l2">单一真相源 · metrics.py</span>
+        <h3>声音与画幅硬指标</h3>
+        <ul class="kv">
+          <li><span>制作端目标响度</span><strong>-13 ± 1 LUFS（门禁 [-15, -10]）</strong></li>
+          <li><span>真峰值 / LRA 范围</span><strong>≤ -1.0 dBTP / 5–8 LU</strong></li>
+          <li><span>人声下 BGM 避让</span><strong>-13 ~ -14 dB（云音乐 vol 0.40）</strong></li>
+          <li><span>竖屏安全区（1080×1920）</span><strong>顶 ≥170px · 底 ≥565px · 右 ≥130px</strong></li>
+          <li><span>字幕与画布约束</span><strong>单行 ≤14 字 · ≥85% 暖底 · 禁连续 ≥2 镜黑底</strong></li>
+          <li><span>小红书画幅铁律</span><strong>原生 9:16 正片 + 单独 3:4 封面</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l2">
+        <span class="pill l2">MG26 / 动画片通用</span>
+        <h3>六步标准交接流程</h3>
+        <ul class="kv">
+          <li><span>01 定稿与锁音</span><strong>spec.json → TTS → verify_vo.py 离线字准</strong></li>
+          <li><span>02 实测定场长</span><strong>ffprobe 测音频时长 → 自动生成 timing.json</strong></li>
+          <li><span>03 选型与编译</span><strong>参考库 JSON → 路由至对应引擎出工程</strong></li>
+          <li><span>04 渲染与门禁</span><strong>HyperFrames 出帧 → check 0 error + 抽帧</strong></li>
+          <li><span>05 混音与闪避</span><strong>BGM 闪避 + 真实 SFX → 两遍 loudnorm (-13)</strong></li>
+          <li><span>06 哈希绑定交付</span><strong>qa_record.py 生成 QA-&lt;sha8&gt;.json 留档</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <h2 class="section-title">18 条 OpenCreator 交付硬门禁（R01–R18 分组速览）</h2>
+    <section class="grid-2">
+      <div class="card">
+        <h3>组 1 · 视觉、安全区与防静态 (R01–R05)</h3>
+        <p>禁 >3s 纯静态死屏、前 10s 高密切换、竖屏底部 ≥565px 防平台 UI 遮挡、单行字幕 ≤14 字、85% 暖底且禁连续 ≥2 镜纯黑底。</p>
+      </div>
+      <div class="card">
+        <h3>组 2 · 声音、混音与字准率 (R06–R09)</h3>
+        <p>制作端锁定 -13 ± 1 LUFS、真峰值 ≤ -1.0 dBTP、BGM 人声侧链闪避、ASR 专有名词注入与字准率 ≥98% 离线复核。</p>
+      </div>
+      <div class="card">
+        <h3>组 3 · 动画交接与几何精度 (R10–R14)</h3>
+        <p>禁止拍脑袋估秒数（实测 TTS 场长定 timing）、2D 角色三视图与骨骼一致性、SVG/光标几何零错位、必跑负对照测试、严禁改稿后复用旧 QA 单。</p>
+      </div>
+      <div class="card">
+        <h3>组 4 · 封面、字幕与抗二压母带 (R15–R18)</h3>
+        <p>R15 抗二压母带编码（<code>crf 15 / 10M-14M</code>）、R16 原生高信任封面（<code>apple_memo</code> 首选）、R17 中心大字时隐藏底部重复字幕、R18 先出体检单再改单轨。</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">跨 Agent 通用工程行为铁律（反重力 × 豆包 × WorkBuddy）</h2>
+    <section class="grid-4">
+      <div class="card"><h3>1. 深度信息对齐</h3><p>认知四象限识别已知与未知；非关键信息先做合理假设推进探索版，不循环提问。</p></div>
+      <div class="card"><h3>2. 严谨逻辑推演</h3><p>第一性原理拆解 + 主动红蓝对抗找漏洞 + 多源交叉核验。</p></div>
+      <div class="card"><h3>3. 物理执行验证</h3><p>拒绝口头结论，全部下载、实跑、过必败负对照与门禁测试。</p></div>
+      <div class="card"><h3>4. 知识工程管理</h3><p>按「去重 → 拆零件 → 实跑 → 同步」结构化写入 M5 本地 + 3TB 备份库。</p></div>
+    </section>
+
+    <div class="footer-nav">
+      <a class="btn" href="layer-1-assets.html">← 上一层：L1 资产参考层</a>
+      <a class="btn primary" href="layer-3-engines.html">下一层：L3 生产引擎层 →</a>
+    </div>
+  </main>
+</body>
+</html>

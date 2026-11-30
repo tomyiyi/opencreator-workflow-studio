@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L1 资产参考层 · 视觉参考库私人门户</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">Visual Reference Library</span>
+        <span class="priv-badge">LAYER 01 · 资产参考层</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">四层总览首页</a>
+        <a class="active" href="layer-1-assets.html">L1 资产参考层</a>
+        <a href="layer-2-director.html">L2 导演规则层</a>
+        <a href="layer-3-engines.html">L3 生产引擎层</a>
+        <a href="layer-4-delivery.html">L4 门禁交付层</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">LAYER 01 · 上游选型与视觉弹药库</div>
+        <h1>资产参考层：风格、动效、人物、卡片与音效</h1>
+        <p>本地数据源位于 <code>/Users/tom/Desktop/workspace/visual-reference-library/data.js</code>，提供 122 套风格/引擎、240 个 Motion Prompt 标准词条、27 张口播卡片与 25 类音效。</p>
+      </div>
+      <div class="ext-links">
+        <a class="btn primary" href="lib/index.html#tab=风格">进入私人交互库 · 浏览全部 122 套风格与 240 动效 →</a>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card t-l1">
+        <span class="pill l1">24 套纯设计风格 + 扩展</span>
+        <h3>S01–S25 设计风格家族</h3>
+        <p>涵盖白板便签（S01–S06/S21/S24）、版式设计（S07/S08/S16）、暗场科技（S10/S11/S14/S17/S22）、复古印刷（S13）、趣味活泼（S09/S15/S20/S23）、屏幕教程（S18）、人物包装（S19/S25）。</p>
+        <ul class="kv">
+          <li><span>中医/知识推荐</span><strong>S02 · S07 · S16 · S21 · S24</strong></li>
+          <li><span>轻奢/观点评论</span><strong>S07 杂志编辑 · S16 日系极简</strong></li>
+          <li><span>AI/蜂群演示</span><strong>S10 终端 · S22 蜂群暖金</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l1">
+        <span class="pill l1">240 标准词条 · MIT</span>
+        <h3>Motion Prompt 四维词库</h3>
+        <p>来自 <code>showheyohtaki/motion-prompt</code>，为动作、镜头、图解、画面质感提供真实缓动曲线与数学规格，禁止手编参数。</p>
+        <ul class="kv">
+          <li><span>桥接脚本</span><strong>motion-prompt-bridge.mjs</strong></li>
+          <li><span>五大标准运镜</span><strong>Punch-In / Hero-Arc / Deal / Orbit / Progress</strong></li>
+          <li><span>剪映 5,298 资产</span><strong>2,646 VIP + 2,652 Free</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l1">
+        <span class="pill l1">免费可商用字体 · M5 本地</span>
+        <h3>34 族白名单 + 4 套新装字体</h3>
+        <p>已全部验证 OPL-1.1 / Apache-2.0 商用授权，其中 4 套开源主力已安装至 M5 <code>~/Library/Fonts/</code>，剪映与 HyperFrames 通用。</p>
+        <ul class="kv">
+          <li><span>封面大字/卖点签</span><strong>得意黑 (Smiley Sans)</strong></li>
+          <li><span>静奢/人文副标题</span><strong>霞鹜文楷 (LXGW WenKai)</strong></li>
+          <li><span>动画标题 / 代码科普</span><strong>未来荧黑 / Maple Mono</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l1">
+        <span class="pill l1">10 套 IP · 90 套动画套系</span>
+        <h3>人物场景与开源动画库</h3>
+        <p>收录 CC0 开源角色场景包、2D 骨骼 IK 角色、国风三视图，以及 20 个 GitHub 动画引擎 + Lemo 66 套 + MG 15 套。</p>
+      </div>
+
+      <div class="card t-l1">
+        <span class="pill l1">27 张 · 3 版式 · 11 套衔接</span>
+        <h3>口播卡片与连续衔接 (C01–C11)</h3>
+        <p>按口播语境匹配卡片版式与音效节奏；11 套连续衔接带 CSS 示意动画与「什么不算衔接」反例边界。</p>
+      </div>
+
+      <div class="card t-l1">
+        <span class="pill l1">25 类音效 · 免费云音乐</span>
+        <h3>动作音效与剪映免费曲库</h3>
+        <p>含 CC0 纸笔/材质录音试听，及实测可商用的 3 首时尚云音乐（<code>Fashion Funk</code> / <code>Elegant Ambient Funk</code> / <code>Upbeat Funk</code>）。</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">给 AI Agent 查库常用 CLI（无需读 500KB 全库）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>用途</th><th>命令</th></tr></thead>
+        <tbody>
+          <tr><td>列出全部风格</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --list-styles</code></td></tr>
+          <tr><td>导出某风格可执行 JSON</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --opencreator-json S07</code></td></tr>
+          <tr><td>查询指定动效/运镜规格</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --motion 001</code></td></tr>
+          <tr><td>关键词搜索风格/动效</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --search "推镜"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-nav">
+      <a class="btn" href="index.html">← 返回四层总览首页</a>
+      <a class="btn primary" href="layer-2-director.html">下一层：L2 导演规则层 →</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L4 门禁验收交付层 · 视觉参考库私人门户</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">Visual Reference Library</span>
+        <span class="priv-badge">LAYER 04 · 门禁交付层</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">四层总览首页</a>
+        <a href="layer-1-assets.html">L1 资产参考层</a>
+        <a href="layer-2-director.html">L2 导演规则层</a>
+        <a href="layer-3-engines.html">L3 生产引擎层</a>
+        <a class="active" href="layer-4-delivery.html">L4 门禁交付层</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">LAYER 04 · 出厂质检、反例拦截与抗压缩交付</div>
+        <h1>门禁验收交付层：用真实运行结果与哈希说话</h1>
+        <p>所有门禁均经过红队对抗审计，并收编了必败负对照测试——坏草稿、静音片、亮缝黑边、超长字幕均会被硬拦截。</p>
+      </div>
+      <div class="ext-links">
+        <a class="btn" href="layer-3-engines.html">← 上一层 L3</a>
+        <a class="btn primary" href="index.html">回到四层总览首页</a>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card t-l4">
+        <span class="pill l4">剪映草稿 · 7/7 门禁</span>
+        <h3>verify_draft + capcut-cli</h3>
+        <p>本地自动调用 <code>capcut-cli v0.32.0</code>（零静默跳过），逐条检查草稿完整性：</p>
+        <ul class="kv">
+          <li><span>引用与时长</span><strong>0 悬空 material_id / extra_refs</strong></li>
+          <li><span>轨道连续性</span><strong>t=0 起帧 · 主轨 0 间隙 · 字幕 0 重叠</strong></li>
+          <li><span>素材与速度</span><strong>入点不越界 · 拦截隐式慢放</strong></li>
+          <li><span>动画零秒 bug</span><strong>zero_dur_anims == 0</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l4">
+        <span class="pill l4">动画线 · 渲染前拦截</span>
+        <h3>animation_gate.py</h3>
+        <p>在启动 GPU 逐帧渲染前先跑静态合规扫描，避免浪费渲染时间：</p>
+        <ul class="kv">
+          <li><span>竖屏安全区</span><strong>safe_bottom ≥ 565px</strong></li>
+          <li><span>单行防溢边</span><strong>≤ 14 中文字（含自适应算法）</strong></li>
+          <li><span>反黑底连片</span><strong>禁连续 ≥ 2 镜纯黑底</strong></li>
+          <li><span>双线合流</span><strong>rendered_clips_to_cut_sheet()</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l4">
+        <span class="pill l4">成片 MP4 · 哈希绑定</span>
+        <h3>video_audit.py + qa_record.py</h3>
+        <p>导出成片后不看感觉，用客观尺子打分并绑定 SHA-256 指纹：</p>
+        <ul class="kv">
+          <li><span>制作端响度</span><strong>[-15.0, -10.0] LUFS · TP ≤ -1.0</strong></li>
+          <li><span>全边黑条扫描</span><strong>4 边 12px 全宽采样（防亮缝绕过）</strong></li>
+          <li><span>硬切/开场亮度</span><strong>cut_profile2 + 开场 3s hook_proxy</strong></li>
+          <li><span>防伪指纹</span><strong>QA-&lt;sha8&gt;.json（改一帧即作废）</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <h2 class="section-title">剪映 11.9.7 已固化免疫的 10 条实坑（回归测试 10/10 保底）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>编号</th><th>坑位现象</th><th>物理固化方案</th></tr></thead>
+        <tbody>
+          <tr><td><strong>#1–#2</strong></td><td><code>tim(0.30)==0</code> 动画归零；11.6+ 忽略 <code>UNIFORM_SCALE</code></td><td>强制 <code>sec()</code> 字符串；双轴 <code>KFTypeScaleX/Y</code> + <code>uniform_scale.on=False</code></td></tr>
+          <tr><td><strong>#3–#4</strong></td><td><code>TextSegment</code> 悬空速度引用；macOS 蒙版不生效</td><td>优先加载 <code>aoguai</code> 分支；自动镜像 <code>masks → common_mask</code></td></tr>
+          <tr><td><strong>#5–#6</strong></td><td>AES-256-GCM 加密；多实例 <code>$HOME</code> 漂移与误杀 MCP</td><td>纯 Python 离线加解密；锁真实用户库且重启只杀 <code>VideoFusion-macOS</code></td></tr>
+          <tr><td><strong>#7–#8</strong></td><td><code>is_rich_text</code> 逐字样式隐身；<code>TextOutro.渐隐</code> 回弹</td><td>默认单段样式 + 亮金跳级；默认关闭文字尾部渐隐</td></tr>
+          <tr><td><strong>#9–#10</strong></td><td>11.9.7 吃掉 <code>TextBackground</code>；<code>CloudMusic</code> 打包报错</td><td>PNG 深炭黑微金边底托卡片；<code>mac_draft.py</code> 跳过 <code>&lt;cloud://</code> 路径</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-nav">
+      <a class="btn" href="layer-3-engines.html">← 上一层：L3 生产引擎层</a>
+      <a class="btn primary" href="../opencreator-dual-workflow-studio.html">打开双工作流全景工作台 →</a>
+    </div>
+  </main>
+</body>
+</html>

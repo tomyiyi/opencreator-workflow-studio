@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L3 四大生产引擎层 · 视觉参考库私人门户</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">Visual Reference Library</span>
+        <span class="priv-badge">LAYER 03 · 生产引擎层</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">四层总览首页</a>
+        <a href="layer-1-assets.html">L1 资产参考层</a>
+        <a href="layer-2-director.html">L2 导演规则层</a>
+        <a class="active" href="layer-3-engines.html">L3 生产引擎层</a>
+        <a href="layer-4-delivery.html">L4 门禁交付层</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">LAYER 03 · 制造车间（单兵全栈，M5 本地全可执行）</div>
+        <h1>四大生产引擎层：按片型路由，不重复造轮子</h1>
+        <p>所有开源新项目均经过「去重 → 拆零件 → 实跑」阀门，仅保留最强的 4 条生产主引擎 + 2 个前置拆片/测量零件。</p>
+      </div>
+      <div class="ext-links">
+        <a class="btn" href="layer-2-director.html">← 上一层 L2</a>
+        <a class="btn" href="lib/index.html#tab=架构管线">在私人库中看架构管线卡片</a>
+        <a class="btn primary" href="layer-4-delivery.html">下一层 L4 门禁交付 →</a>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card t-l3">
+        <span class="pill l3">E-JY · 已成熟（10/10 测试）</span>
+        <h3>剪映 SVIP 剪辑线</h3>
+        <p>适合：实拍口播、品牌混剪、剪映 Pro 11.9.7 二次精修。底层 JSON 直写 + 纯 Python AES-256-GCM 离线加解密。</p>
+        <ul class="kv">
+          <li><span>核心模块</span><strong>scripts/jianying_svip/cli.py (19 MCP)</strong></li>
+          <li><span>关键桥接</span><strong>cut_sheet_bridge / camera_curves / auto_reframe</strong></li>
+          <li><span>云音乐与字体</span><strong>34 族商用字体 + Free CloudMusic</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l3">
+        <span class="pill l3">E-HF · 动画现役主力（4/4 测试）</span>
+        <h3>HyperFrames / MG 复刻主力线</h3>
+        <p>适合：MG 品牌片、数据/流程动画、爆款拆片复刻。HTML/CSS/GSAP 逐帧 GPU 确定性渲染。</p>
+        <ul class="kv">
+          <li><span>核心引擎</span><strong>hf_engine.py + HyperFrames v0.9.104</strong></li>
+          <li><span>前置双子星</span><strong>rea-video (拆镜) + Moodreel (测量/diff)</strong></li>
+          <li><span>轻量备用</span><strong>mg_engine.py / render_shots.py / swarm</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l3">
+        <span class="pill l3">E-BLK · 已加固</span>
+        <h3>口播 / 知识动效积木线</h3>
+        <p>适合：AI 工具教程、口播卡片包装、小红书四端高信任封面（<code>apple_memo</code> / <code>conflict_vs</code>）。</p>
+        <ul class="kv">
+          <li><span>核心入口</span><strong>motion_system/compose_from_json.py</strong></li>
+          <li><span>核心资产</span><strong>18 套像素精校积木 · 85% 暖底门禁</strong></li>
+          <li><span>几何校验</span><strong>SVG / 光标几何零错位</strong></li>
+        </ul>
+      </div>
+
+      <div class="card t-l3">
+        <span class="pill l3">E-ANI · MVP 已跑通</span>
+        <h3>2D 角色骨骼 IK + 口型动画片线</h3>
+        <p>适合：双角色剧情动画、绘本/中医故事短片、多镜头运镜演出。</p>
+        <ul class="kv">
+          <li><span>核心入口</span><strong>projects/anime-pipeline/anime_director.py</strong></li>
+          <li><span>骨骼与口型</span><strong>2-Bone IK 解算 + Rhubarb Lip Sync v1.14</strong></li>
+          <li><span>合成交付</span><strong>视差多层合成 → HyperFrames 成片</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <h2 class="section-title">上游拆片与去重决策台账（避免重复造轮子）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>外部开源项目</th><th>实测结论</th><th>在 L3 引擎层中的定位</th></tr></thead>
+        <tbody>
+          <tr><td><strong>JuneYaooo/rea-video</strong></td><td>✅ 已保留（27 命令，probe 实跑通过）</td><td>双线前置总拆片器：逐镜判定实拍/AI/代码，<code>rea2shots.py</code> 直连 <code>hf_engine</code></td></tr>
+          <tr><td><strong>gnipbao/moodreel</strong></td><td>✅ 已保留（<code>SEVEN.mp4</code> 实跑命中）</td><td>动画测量与蒸馏器：实测配色/缓动/BPM，<code>export hyperframes</code> + <code>diff</code> 帧级校验</td></tr>
+          <tr><td><strong>GoogleChrome/modern-web-guidance</strong></td><td>✅ 已启用官方插件 v1.0.2</td><td>辅助前端与 HyperFrames HTML/CSS 编写，不重复安装</td></tr>
+          <tr><td><strong>nexu-io/openmotion</strong></td><td>⏭️ 仅保留入口 Skill，不装重型 Studio</td><td>与 <code>rea-video + Moodreel + HyperFrames</code> 重叠，保持主力线纯净</td></tr>
+          <tr><td><strong>simular-ai/Agent-S</strong></td><td>⏭️ 跳过不装</td><td>通用 GUI 点击易误操作且抢鼠标，剪辑走底层 JSON 直写，桌面用 <code>Ego / Jev</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-nav">
+      <a class="btn" href="layer-2-director.html">← 上一层：L2 导演规则层</a>
+      <a class="btn primary" href="layer-4-delivery.html">下一层：L4 门禁验收交付层 →</a>
+    </div>
+  </main>
+</body>
+</html>
