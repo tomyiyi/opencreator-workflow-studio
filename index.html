@@ -3,813 +3,550 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OpenCreator · 剪辑与动画双工作流全景工作台</title>
+  <title>OpenCreator Studio · 剪辑 × 动画双工作流工作台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F5F1;
-      --surface: #FFFFFF;
-      --surface-alt: #EFECE6;
-      --ink: #14171D;
-      --ink-secondary: #4B5563;
-      --ink-muted: #6B7280;
-      --border: #E2DFD7;
-      --border-strong: #CCC7BB;
-      --edit-accent: #B45309;
-      --edit-soft: #FEF3C7;
-      --anim-accent: #0B57D0;
-      --anim-soft: #E8F0FE;
-      --brain-accent: #146C43;
-      --brain-soft: #E6F4EA;
-      --danger: #B42318;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 2px rgba(20, 23, 29, 0.05);
-      --shadow-md: 0 8px 24px rgba(20, 23, 29, 0.06);
+      --bg: #090B0F;
+      --surface: #11151C;
+      --surface-2: #171C26;
+      --ink: #F4F1EA;
+      --ink-2: #A6AEBC;
+      --line: rgba(244, 241, 234, 0.10);
+      --line-strong: rgba(244, 241, 234, 0.22);
+      --gold: #E5B85C;
+      --gold-soft: rgba(229, 184, 92, 0.14);
+      --cyan: #60A5FA;
+      --cyan-soft: rgba(96, 165, 250, 0.14);
+      --ok: #34D399;
+      --t-h: 22px;
+      --t-body: 15px;
+      --t-sm: 13px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(60% 40% at 15% 0%, rgba(229, 184, 92, 0.08), transparent 65%),
+        radial-gradient(50% 35% at 85% 5%, rgba(96, 165, 250, 0.08), transparent 65%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      font-size: var(--t-body);
+      line-height: 1.65;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Single-line compact topbar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(246, 245, 241, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 11, 15, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      max-width: 1280px; margin: 0 auto; padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
+    .wordmark {
+      font-size: 18px; font-weight: 800; letter-spacing: -0.03em;
+      display: flex; align-items: center; gap: 10px; white-space: nowrap;
     }
-    .brand-mark {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--ink);
+    .wordmark i {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
     }
-    .brand-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-item {
+      background: transparent; border: 1px solid transparent; color: var(--ink-2);
+      font-size: var(--t-sm); font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      cursor: pointer; transition: all 0.16s ease;
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    .nav-item:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+    .nav-item.active { color: var(--bg); background: var(--ink); }
+    .nav-portal {
+      border-color: rgba(229, 184, 92, 0.45);
+      color: var(--gold);
+      background: var(--gold-soft);
     }
-    .nav-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s ease;
+    .nav-portal:hover { background: var(--gold); color: var(--bg); }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 32px 96px; }
+
+    /* Monumental Masthead (Immediate workbench, no 50/50 split) */
+    .masthead { margin-bottom: 44px; }
+    .masthead-meta {
+      font-size: var(--t-sm); font-weight: 600; color: var(--gold);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .nav-btn:hover { background: var(--surface-alt); color: var(--ink); }
-    .nav-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
+    .masthead-meta span { color: var(--ink-2); font-weight: 500; }
+    .masthead h1 {
+      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1.04;
+      max-width: 980px;
+    }
+    .masthead p {
+      margin-top: 16px; color: var(--ink-2); max-width: 65ch;
+      font-size: var(--t-body);
+    }
+    .masthead-actions {
+      margin-top: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .cta-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: #0B0D11; font-weight: 700; font-size: var(--t-sm);
+      padding: 10px 20px; border-radius: 10px; border: none; cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+    .cta-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--ink); font-weight: 600; font-size: var(--t-sm);
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line-strong);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .cta-ghost:hover { border-color: var(--ink); background: var(--surface-2); }
+
+    /* Interactive Command Console (Asymmetric 2-column workbench) */
+    .section { margin-top: 64px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: var(--t-h); font-weight: 800; letter-spacing: -0.025em; }
+    .sec-head span { font-size: var(--t-sm); color: var(--ink-2); }
+
+    .console {
+      display: grid; grid-template-columns: 360px 1fr;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden;
+    }
+    .console-list {
+      border-right: 1px solid var(--line);
+      display: flex; flex-direction: column;
+    }
+    .console-tab {
+      text-align: left; background: transparent; border: none; border-bottom: 1px solid var(--line);
+      padding: 16px 20px; color: var(--ink-2); cursor: pointer; transition: background 0.15s ease;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .console-tab:last-child { border-bottom: none; }
+    .console-tab:hover { background: rgba(255, 255, 255, 0.03); color: var(--ink); }
+    .console-tab.active {
+      background: var(--surface-2); color: var(--ink);
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+    .console-tab strong { font-size: var(--t-body); font-weight: 700; }
+    .console-tab small { font-size: var(--t-sm); color: var(--ink-2); }
+    .console-detail {
+      padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .tag {
+      display: inline-block; font-size: var(--t-sm); font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; width: fit-content;
+    }
+    .tag.gold { background: var(--gold-soft); color: var(--gold); }
+    .tag.cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .tag.ok { background: rgba(52, 211, 153, 0.14); color: var(--ok); }
+    .prompt-box {
+      background: #07090C; border: 1px solid var(--line-strong); border-radius: 12px;
+      padding: 18px 20px; font-size: var(--t-body); color: var(--ink); line-height: 1.7;
     }
 
-    /* Main Layout */
-    .wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 36px 28px 80px;
+    /* Timeline Workflow Tracks */
+    .tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .track-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 26px;
     }
+    .track-panel.edit { border-top: 3px solid var(--gold); }
+    .track-panel.anim { border-top: 3px solid var(--cyan); }
+    .track-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 22px;
+    }
+    .track-head h3 { font-size: var(--t-h); font-weight: 800; letter-spacing: -0.02em; }
+    .timeline { display: flex; flex-direction: column; gap: 14px; }
+    .tl-step {
+      display: grid; grid-template-columns: 36px 1fr; gap: 14px;
+      padding: 14px 16px; background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line); border-radius: 12px;
+    }
+    .tl-num {
+      width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+      font-size: var(--t-sm); font-weight: 800; color: var(--bg);
+    }
+    .edit .tl-num { background: var(--gold); }
+    .anim .tl-num { background: var(--cyan); }
+    .tl-step h4 { font-size: var(--t-body); font-weight: 700; margin-bottom: 3px; }
+    .tl-step p { font-size: var(--t-sm); color: var(--ink-2); }
 
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 28px;
-      align-items: end;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
+    /* Engine Matrix inside Animation */
+    .engine-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;
     }
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brain-accent);
-      margin-bottom: 12px;
+    .eng-box {
+      padding: 14px; border: 1px solid var(--line); border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
     }
-    .hero h1 {
-      font-size: clamp(30px, 4vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-    .hero p {
-      font-size: 15.5px;
-      color: var(--ink-secondary);
-      max-width: 680px;
-    }
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .stat-num {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-    .stat-label {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
+    .eng-box strong { display: block; font-size: var(--t-sm); color: var(--ink); margin-bottom: 4px; }
+    .eng-box span { font-size: var(--t-sm); color: var(--ink-2); }
 
-    /* Section */
-    .section { margin-bottom: 44px; }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+    /* Hybrid Bridge Stage */
+    .bridge-stage {
+      background: linear-gradient(135deg, rgba(229, 184, 92, 0.10), rgba(96, 165, 250, 0.08));
+      border: 1px solid var(--line-strong); border-radius: 16px;
+      padding: 28px 32px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
     }
-    .section-title {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+    .bridge-stage h3 { font-size: var(--t-h); font-weight: 800; margin-bottom: 8px; }
+    .bridge-stage p { font-size: var(--t-body); color: var(--ink-2); }
+    .bridge-chain {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center;
     }
-    .section-sub {
-      font-size: 13.5px;
-      color: var(--ink-muted);
+    .chain-node {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px;
+      padding: 14px 12px; text-align: center;
     }
+    .chain-node strong { display: block; font-size: var(--t-sm); }
+    .chain-node span { font-size: var(--t-sm); color: var(--ink-2); }
 
-    /* Quick Prompt Launcher */
-    .prompt-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+    /* Data & Pitfalls Tables */
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel-table {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
     }
-    .prompt-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    .panel-table h3 {
+      font-size: var(--t-body); font-weight: 700; padding: 14px 20px;
+      border-bottom: 1px solid var(--line); background: var(--surface-2);
     }
-    .prompt-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .pill.edit { background: var(--edit-soft); color: var(--edit-accent); }
-    .pill.anim { background: var(--anim-soft); color: var(--anim-accent); }
-    .pill.hybrid { background: var(--brain-soft); color: var(--brain-accent); }
-    .prompt-card h3 {
-      font-size: 15.5px;
-      font-weight: 700;
-      margin-top: 8px;
-    }
-    .prompt-card .desc {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      margin-top: 4px;
-    }
-    .prompt-quote {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    .copy-btn {
-      align-self: flex-start;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .copy-btn:hover { background: var(--ink); color: #FFF; border-color: var(--ink); }
-    .copy-btn.copied { background: var(--brain-accent); color: #FFF; border-color: var(--brain-accent); }
-
-    /* Dual Workflow Columns */
-    .dual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-    .wf-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .wf-panel.edit-panel { border-top: 4px solid var(--edit-accent); }
-    .wf-panel.anim-panel { border-top: 4px solid var(--anim-accent); }
-    .wf-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .wf-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .status-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--brain-soft);
-      color: var(--brain-accent);
-      white-space: nowrap;
-    }
-
-    /* Pipeline Steps */
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .step {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 12px;
-      align-items: start;
-      padding: 12px 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-    .step-idx {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #FFF;
-    }
-    .edit-panel .step-idx { background: var(--edit-accent); }
-    .anim-panel .step-idx { background: var(--anim-accent); }
-    .step h4 { font-size: 14px; font-weight: 700; }
-    .step p { font-size: 12.8px; color: var(--ink-secondary); margin-top: 2px; }
-    .code-chip {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1px 6px;
-      color: var(--ink);
-      margin-top: 5px;
-      margin-right: 4px;
-    }
-
-    /* Sub-cards inside workflow */
-    .route-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .route-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      background: var(--surface);
-    }
-    .route-item strong { font-size: 13px; display: block; margin-bottom: 4px; }
-    .route-item span { font-size: 12px; color: var(--ink-secondary); }
-
-    /* Shared Brain & Gates */
-    .brain-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .brain-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .brain-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .kv-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .kv-list li {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px dashed var(--border);
-    }
-    .kv-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .kv-list strong { color: var(--ink); font-weight: 600; text-align: right; }
-
-    /* Pitfalls Accordion */
-    .pitfall-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .pitfall {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-    .pitfall-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .pitfall-num {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
-    .pitfall p { font-size: 12.6px; color: var(--ink-secondary); margin-top: 6px; }
-
-    /* Hybrid Bridge Banner */
-    .bridge-banner {
-      background: var(--ink);
-      color: #F9FAFB;
-      border-radius: var(--radius-lg);
-      padding: 26px 28px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .bridge-banner h3 {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .bridge-banner p { font-size: 13.5px; color: #D1D5DB; }
-    .bridge-flow {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .bridge-node {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 8px 10px;
-      border-radius: 8px;
-      text-align: center;
-      flex: 1;
-    }
-    .bridge-arrow { color: #9CA3AF; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+    th, td { text-align: left; padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--ink-2); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--ink); font-weight: 600; }
 
     .hidden { display: none !important; }
 
-    @media (max-width: 960px) {
-      .hero, .dual-grid, .prompt-grid, .brain-grid, .pitfall-grid, .bridge-banner {
+    @media (max-width: 980px) {
+      .console, .tracks-grid, .bridge-stage, .split-2, .engine-grid, .bridge-chain {
         grid-template-columns: 1fr;
       }
-      .route-list { grid-template-columns: 1fr; }
+      .console-list { border-right: none; border-bottom: 1px solid var(--line); }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-mark">OpenCreator Studio</span>
-        <span class="brand-tag">剪辑 × 动画 双工作流全景看板</span>
-      </div>
+      <div class="wordmark"><i></i> OpenCreator Studio</div>
       <nav class="nav" role="tablist">
-        <button class="nav-btn active" data-view="all">全景总览</button>
-        <button class="nav-btn" data-view="edit">工作流 1 · 剪辑 SVIP</button>
-        <button class="nav-btn" data-view="anim">工作流 2 · 动画生成</button>
-        <button class="nav-btn" data-view="brain">共享大脑 & 避坑库</button>
-        <a class="nav-btn" href="visual-library-portal/index.html" style="border-color:var(--border-strong);background:var(--surface);">视觉库四层门户 (私人) →</a>
+        <button class="nav-item active" data-view="all">全景工作台</button>
+        <button class="nav-item" data-view="edit">剪辑 SVIP</button>
+        <button class="nav-item" data-view="anim">动画生成</button>
+        <button class="nav-item" data-view="brain">标准 & 避坑</button>
+        <a class="nav-item nav-portal" href="visual-library-portal/index.html">视觉库四层架构 →</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- HERO -->
-    <section class="hero">
-      <div>
-        <div class="eyebrow">单兵全栈 · 跨 Agent（反重力 / 豆包 / WorkBuddy）共享同一底座</div>
-        <h1>你只需要说想做什么片，<br />两条工业级管线透明执行。</h1>
-        <p>
-          所有剪辑与动画工具都已收口进 <strong>OpenCreator</strong> 唯一母体，共享 3TB 权威口径（<code>metrics.json v2026-11-28.1</code>）。
-          下面完整展示了<strong>我能做什么、每一步怎么执行、有哪些硬门禁</strong>，并附带一键复制的对话指令。
-        </p>
+    <!-- Immediate Architectural Masthead -->
+    <section class="masthead">
+      <div class="masthead-meta">
+        OpenCreator v2.0 <span>· 单兵全栈 · 反重力 / 豆包 / WorkBuddy 共享同一底座 · 3TB metrics.json 唯一口径</span>
       </div>
-      <div class="stat-strip">
-        <div class="stat-box">
-          <div class="stat-num" style="color: var(--edit-accent);">7 / 7</div>
-          <div class="stat-label">剪映草稿全门禁（含 capcut-cli）</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" style="color: var(--anim-accent);">4 路线</div>
-          <div class="stat-label">HyperFrames / PIL MG / 蜂群 / AIGC</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">5,298</div>
-          <div class="stat-label">可检索剪映 SVIP + 免费商用资产</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" style="color: var(--brain-accent);">-13 ± 1</div>
-          <div class="stat-label">统一制作端响度 LUFS（双线对齐）</div>
-        </div>
+      <h1>你只管说做什么片，两条工业级管线透明执行。</h1>
+      <p>
+        左侧选场景复制一句话发给反重力或豆包即可开工；下方完整公开剪辑线（7/7 门禁）与动画线（4 大引擎 + rea-video + Moodreel）的每一步、硬指标和已固化避坑记录。
+      </p>
+      <div class="masthead-actions">
+        <a class="cta-primary" href="visual-library-portal/index.html">进入视觉库四层架构门户 →</a>
+        <a class="cta-ghost" href="visual-library-portal/lib/index.html">浏览 122 套风格与 240 个实时动效</a>
       </div>
     </section>
 
-    <!-- QUICK LAUNCHER -->
+    <!-- Interactive Prompt Console -->
     <section class="section" data-section="all edit anim">
-      <div class="section-head">
-        <h2 class="section-title">我想做什么？（直接复制一句话发给我或豆包）</h2>
-        <span class="section-sub">不需要记任何脚本或命令，选对应场景点复制即可开干</span>
+      <div class="sec-head">
+        <h2>指令控制台 · 点选场景一键复制</h2>
+        <span>不需要记脚本或命令，复制对应话术直接发在对话框里</span>
       </div>
-      <div class="prompt-grid">
-        <article class="prompt-card">
-          <div>
-            <span class="pill edit">剪辑工作流</span>
-            <h3>从素材直接做一条 2K 剪映 SVIP 成片</h3>
-            <p class="desc">自动拆镜、去黑帧、配免费可商用字体/云音乐、加 PNG 高对比小标题卡片，直装剪映。</p>
-          </div>
-          <div class="prompt-quote">用剪辑工作流帮我做一期新片：素材在 [路径]，主题是 [主题]，先按 Plan Gate 给我分镜节奏、字体和可商用 BGM 方案，确认后再装进剪映跑 7/7 门禁。</div>
-          <button class="copy-btn" onclick="copyPrompt(this)">复制这条指令</button>
-        </article>
-
-        <article class="prompt-card">
-          <div>
-            <span class="pill edit">剪辑工作流</span>
-            <h3>精修已有剪映草稿（换字幕 / 小标题 / BGM）</h3>
-            <p class="desc">保留原草稿不动，新建 A/B 对比版本装进剪映，自动防溢边、避坑 11.9.7 隐身字幕。</p>
-          </div>
-          <div class="prompt-quote">基于剪映里的 [草稿名]，保留原稿不动，新建 A/B 两个精修版：升级高级商用字体与金色重点句、加深底卡片小标题、换免费可商用动感云音乐，跑完 7/7 门禁后打开剪映对比。</div>
-          <button class="copy-btn" onclick="copyPrompt(this)">复制这条指令</button>
-        </article>
-
-        <article class="prompt-card">
-          <div>
-            <span class="pill anim">动画工作流</span>
-            <h3>用 HyperFrames 生成一条高级 MG 动画短片</h3>
-            <p class="desc">HTML/CSS/GSAP 确定性渲染，自动过安全区 565px / 单行 ≤14 字 / 响度 -13 LUFS 门禁。</p>
-          </div>
-          <div class="prompt-quote">用动画工作流（HyperFrames 主力线）帮我做一条 [30秒] 的竖屏动画短片，主题是 [主题]。先给分镜脚本与视觉方向，过 animation_gate 合规检查后再渲染成片并跑 audit-video 体检。</div>
-          <button class="copy-btn" onclick="copyPrompt(this)">复制这条指令</button>
-        </article>
-
-        <article class="prompt-card">
-          <div>
-            <span class="pill anim">动画工作流</span>
-            <h3>先测量参考动画，再蒸馏成风格包或复刻</h3>
-            <p class="desc">调用 Moodreel（intake/measure → STYLE.md + LEDGER.md → export hyperframes）+ compare/diff 帧级校验。</p>
-          </div>
-          <div class="prompt-quote">先用 Moodreel（intake + measure）对这条参考动画 [视频路径] 跑像素级配色、字号、缓动贝塞尔与 BPM 测量，把风格蒸馏成 STYLE.md + LEDGER.md，再导出 HyperFrames 工程按我的主题 [新主题] 生成成片，并用 moodreel diff 逐帧验收。</div>
-          <button class="copy-btn" onclick="copyPrompt(this)">复制这条指令</button>
-        </article>
-
-        <article class="prompt-card">
-          <div>
-            <span class="pill hybrid">双线合流</span>
-            <h3>前 5 秒高能动画开场 + 剪映 SVIP 实拍正片</h3>
-            <p class="desc">先用 HyperFrames 生成高完播 Hook 开场，再经 rendered_clips_to_cut_sheet 无缝焊进剪映草稿。</p>
-          </div>
-          <div class="prompt-quote">帮我走双线合流：先用动画线做前 5 秒高能 Hook 开场动画，再通过 cut_sheet_bridge 拼接我的实拍素材 [路径] 进剪映 SVIP 精修封装，统一 -13 LUFS 响度与字幕风格。</div>
-          <button class="copy-btn" onclick="copyPrompt(this)">复制这条指令</button>
-        </article>
-
-        <article class="prompt-card">
-          <div>
-            <span class="pill hybrid">跨端对齐 · 豆包专用</span>
-            <h3>让豆包 / WorkBuddy 一键同步反重力统一环境</h3>
-            <p class="desc">不用重复装技能！发给豆包（或存入长期记忆），立刻共享 M5 本地引擎、CLI 与 3TB/M5 权威口径。</p>
-          </div>
-          <div class="prompt-quote">先读 /Users/tom/Desktop/workspace/OpenCreator/CROSS_AGENT_BOOTSTRAP.md，按里面的 Python 环境、剪辑/动画 CLI 工具、Skill 路径和 3TB/M5 口径执行任务，不要自己另起炉灶。</div>
-          <button class="copy-btn" onclick="copyPrompt(this)">复制这条指令</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- DUAL WORKFLOWS -->
-    <section class="section" data-section="all edit anim">
-      <div class="section-head">
-        <h2 class="section-title">两条完整工作流（每一步怎么做的，全透明）</h2>
-        <span class="section-sub">两条线都严格遵循：先给方案（Plan Gate）→ 确定性编译 → 自动化门禁（QC Gate）→ 持久化沉淀</span>
-      </div>
-
-      <div class="dual-grid">
-        <!-- Workflow 1: Editing -->
-        <div class="wf-panel edit-panel" data-panel="edit">
-          <div class="wf-header">
-            <div>
-              <span class="pill edit">Workflow 01</span>
-              <h3 class="wf-title" style="margin-top:6px;">剪辑与剪映 SVIP 成片工作流</h3>
-            </div>
-            <span class="status-badge">10/10 测试 · 7/7 门禁</span>
-          </div>
-
-          <div class="steps">
-            <div class="step">
-              <div class="step-idx">1</div>
-              <div>
-                <h4>定结构与分镜表（Plan Gate）</h4>
-                <p>根据口播文案 / 参考片节奏（XHS 硬切中位 26 刀/分、IG 慢片 7.2 刀/分）输出结构化 <code>cut_sheet.json</code>（含 <code>shot_id</code>、<code>intent</code>、<code>sfx</code>、运镜与字幕）。</p>
-                <span class="code-chip">critic.py</span><span class="code-chip">camera_curves.py</span>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-idx">2</div>
-              <div>
-                <h4>防坑编译进剪映 11.9.7 原生工程</h4>
-                <p>30fps 严格对齐防闪烁、<code>ffmpeg blackdetect</code> 自动切掉暗淡黑头、16:9→9:16 无人脸裁切自动重构图、透明 PNG 实体小标题底托绕开 11.9.7 背景丢失 Bug。</p>
-                <span class="code-chip">cut_sheet_bridge.py</span><span class="code-chip">auto_reframe.py</span><span class="code-chip">rich_text.py</span>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-idx">3</div>
-              <div>
-                <h4>可商用资产 + 离线加解密 + 原子安装</h4>
-                <p>调用 32 族免费商用字体 + 剪映免费可商用云音乐（自动循环铺满与人声闪避）+ 5,298 SVIP 特效滤镜；离线 AES-256-GCM 读写 + <code>O_EXCL</code> 文件锁安全装入剪映。</p>
-                <span class="code-chip">catalog.py</span><span class="code-chip">crypto.py</span><span class="code-chip">mac_installer.py</span>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-idx">4</div>
-              <div>
-                <h4>7/7 门禁 + 导出成片客观体检</h4>
-                <p>验时长、悬空 <code>material_id</code>、主轨 0 间隙、字幕 0 重叠、入点越界、隐式慢放与真实 <code>capcut-cli v0.32.0 lint</code>；导出 MP4 后查 <code>[-15,-10] LUFS</code>、黑帧与全边黑条。</p>
-                <span class="code-chip">verify_draft</span><span class="code-chip">video_audit.py</span><span class="code-chip">capcut-cli 0.32</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="route-list">
-            <div class="route-item">
-              <strong>跨端统一入口</strong>
-              <span>19 个 FastMCP 工具 + 零依赖 <code>--json</code> CLI，反重力 / 豆包 / WorkBuddy / Claude Code 离线通用。</span>
-            </div>
-            <div class="route-item">
-              <strong>剪同款模板克隆</strong>
-              <span><code>template_extractor.py</code> 离线拆解任意剪映 SVIP 草稿骨架，套用到新实拍素材一键复用。</span>
-            </div>
-          </div>
+      <div class="console">
+        <div class="console-list" id="console-tabs">
+          <button class="console-tab active" data-idx="0">
+            <strong>1. 从素材做 2K 剪映 SVIP 成片</strong>
+            <small>剪辑线 · 自动拆镜、去黑帧、商用字体/云音乐</small>
+          </button>
+          <button class="console-tab" data-idx="1">
+            <strong>2. 精修已有剪映草稿（出 A/B 版）</strong>
+            <small>剪辑线 · 保留原稿不动、高对比 PNG 底托防溢边</small>
+          </button>
+          <button class="console-tab" data-idx="2">
+            <strong>3. 测量参考动画并蒸馏成新片</strong>
+            <small>动画线 · Moodreel 实测 + HyperFrames + diff</small>
+          </button>
+          <button class="console-tab" data-idx="3">
+            <strong>4. 原创 HyperFrames 高级 MG 短片</strong>
+            <small>动画线 · animation_gate 硬拦截 + -13 LUFS</small>
+          </button>
+          <button class="console-tab" data-idx="4">
+            <strong>5. 动画 Hook 开场 + 剪映实拍合流</strong>
+            <small>双线合流 · cut_sheet_bridge 过 7/7 门禁</small>
+          </button>
+          <button class="console-tab" data-idx="5">
+            <strong>6. 让豆包一键对齐反重力环境</strong>
+            <small>跨端同步 · 零重复装技能，共读启动卡</small>
+          </button>
         </div>
 
-        <!-- Workflow 2: Animation -->
-        <div class="wf-panel anim-panel" data-panel="anim">
-          <div class="wf-header">
-            <div>
-              <span class="pill anim">Workflow 02</span>
-              <h3 class="wf-title" style="margin-top:6px;">动画 / MG / AI 视频生成工作流</h3>
-            </div>
-            <span class="status-badge">4/4 测试 · 口径已收口</span>
+        <div class="console-detail">
+          <div>
+            <span class="tag gold" id="c-tag">剪辑工作流</span>
+            <h3 id="c-title" style="font-size:var(--t-h);font-weight:800;margin:12px 0 8px;">从素材直接做一条 2K 剪映 SVIP 成片</h3>
+            <p id="c-desc" style="color:var(--ink-2);margin-bottom:18px;">自动拆镜、去暗淡黑头、配 34 族免费商用字体与剪映免费时尚云音乐、加防溢边 PNG 小标题卡片，直装剪映并通过 7/7 门禁。</p>
+            <div class="prompt-box" id="c-prompt">用剪辑工作流帮我做一期新片：素材在 [路径]，主题是 [主题]，先按 Plan Gate 给我分镜节奏、字体和免费可商用 BGM 方案，确认后再装进剪映跑 7/7 门禁。</div>
           </div>
-
-          <div class="steps">
-            <div class="step">
-              <div class="step-idx">1</div>
-              <div>
-                <h4>先测量再绘制：风格蒸馏 & 分镜锁定</h4>
-                <p>用 <strong>Moodreel</strong>（<code>intake</code> + <code>measure</code>）从参考片实测 HEX 配色、字号比、停留帧数、贝塞尔缓动与 BPM，沉淀 <code>STYLE.md + LEDGER.md</code>；结合 <code>motion-prompt</code> 264 动效与 <code>gemini-frontend-design</code> 定视觉方向。</p>
-                <span class="code-chip">moodreel measure</span><span class="code-chip">motion-prompt-bridge.mjs</span><span class="code-chip">style-sampling</span>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-idx">2</div>
-              <div>
-                <h4>渲染前硬合规门禁（Animation Gate）</h4>
-                <p>在烧算力渲染前自动拦截：竖屏底部安全区 <code>&lt; 565px</code>（防平台 UI 遮挡）、单行字幕 <code>&gt; 14</code> 字（防手机出画）、连续 2 镜纯黑底、非法运镜与静音死屏。</p>
-                <span class="code-chip">animation_gate.py</span><span class="code-chip">test_animation_engines.py</span>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-idx">3</div>
-              <div>
-                <h4>4 引擎按需确定性渲染（支持 Moodreel 原生导出）</h4>
-                <p>按视觉复杂度路由至 <strong>HyperFrames (v0.9.104，支持 <code>moodreel export hyperframes</code>)</strong>、<strong>PIL 程序化 MG</strong>、<strong>Remotion 蜂群协作</strong> 或 <strong>AIGC 生图/图生视频</strong>，同步产出词级 <code>cues.json</code>。</p>
-                <span class="code-chip">hf_engine.py</span><span class="code-chip">moodreel export</span><span class="code-chip">swarm_choreographer.py</span>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-idx">4</div>
-              <div>
-                <h4>帧级复刻对比 + 统一混音 + 哈希 QA 留档</h4>
-                <p>用 <code>moodreel compare / diff</code> 校验切点早晚帧差与运动偏差；<code>verify_vo.py</code> 查语速字准率，全部引擎统一 <code>loudnorm I=-13 TP=-1.0 LRA=7</code>，最后由 <code>qa_record.py</code> + <code>video_audit.py</code> 哈希留档。</p>
-                <span class="code-chip">moodreel diff</span><span class="code-chip">qa_record.py</span><span class="code-chip">video_audit.py</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="route-list">
-            <div class="route-item">
-              <strong>E-HF · HyperFrames（动画主力）</strong>
-              <span>HTML/CSS/GSAP 逐帧渲染 + <code>rea-video</code> + <code>Moodreel</code>，适合 MG 科普与爆款逐帧复刻。</span>
-            </div>
-            <div class="route-item">
-              <strong>E-BLK · 口播动效积木线</strong>
-              <span>18 套像素精校积木 + 85% 暖底门禁 + <code>apple_memo</code> 封面，极速拼装口播知识卡片。</span>
-            </div>
-            <div class="route-item">
-              <strong>E-ANI · 2D 骨骼 IK + 口型动画片</strong>
-              <span><code>anime_director.py</code>：2-Bone IK 关节 + Rhubarb Lip Sync v1.14 + 视差多层合成。</span>
-            </div>
-            <div class="route-item">
-              <strong>PIL 轻量 / 蜂群 / AIGC</strong>
-              <span><code>mg_engine</code> + <code>swarm_choreographer</code>（Remotion）+ VPS <code>agnes-image-2.5-flash</code>。</span>
-            </div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <button class="cta-primary" id="c-copy-btn" onclick="copyCurrentPrompt()">复制这条指令</button>
+            <span style="font-size:var(--t-sm);color:var(--ink-2);">支持反重力 / 豆包 / WorkBuddy / Claude Code</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- HYBRID BRIDGE -->
+    <!-- Dual Tracks -->
     <section class="section" data-section="all edit anim">
-      <div class="bridge-banner">
+      <div class="sec-head">
+        <h2>两条生产管线（每一步怎么执行的，全透明）</h2>
+        <span>均严格遵守：Plan Gate 先给方案 → 确定性编译 → 自动化门禁与负对照</span>
+      </div>
+
+      <div class="tracks-grid">
+        <div class="track-panel edit" data-panel="edit">
+          <div class="track-head">
+            <h3>01 · 剪辑与剪映 SVIP 管线</h3>
+            <span class="tag gold">10/10 测试 · 7/7 门禁</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-step">
+              <div class="tl-num">01</div>
+              <div>
+                <h4>结构与分镜表（Plan Gate）</h4>
+                <p>按平台节奏（小红书硬切中位 26 刀/分、IG 慢片 7.2 刀/分）生成 <code>cut_sheet.json</code>，含 <code>shot_id</code>、<code>intent</code>、<code>sfx</code> 与 <code>camera_curves.py</code> 非线性运镜。</p>
+              </div>
+            </div>
+            <div class="tl-step">
+              <div class="tl-num">02</div>
+              <div>
+                <h4>防坑编译进剪映 11.9.7</h4>
+                <p>30fps 严格对齐、<code>blackdetect</code> 切掉暗黑头、无裁切重构图、透明 PNG 深炭黑底托绕开 11.9.7 背景丢失 Bug，自适应字号杜绝溢边。</p>
+              </div>
+            </div>
+            <div class="tl-step">
+              <div class="tl-num">03</div>
+              <div>
+                <h4>可商用资产 + 离线 AES-256-GCM</h4>
+                <p>34 族商用字体（含新装得意黑/霞鹜文楷）+ 免费时尚云音乐循环与人声闪避 + 5,298 SVIP 资产；纯 Python 离线加解密 + <code>O_EXCL</code> 文件锁安装。</p>
+              </div>
+            </div>
+            <div class="tl-step">
+              <div class="tl-num">04</div>
+              <div>
+                <h4>7/7 门禁 + 导出成片体检</h4>
+                <p><code>verify_draft</code> 联合本地 <code>capcut-cli v0.32.0</code> 查结构、悬空引用、入点越界与隐式慢放；导出后 <code>video_audit.py</code> 查响度、黑帧与全边黑条。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-panel anim" data-panel="anim">
+          <div class="track-head">
+            <h3>02 · 动画 / MG / AI 视频管线</h3>
+            <span class="tag cyan">4/4 测试 · 口径统一</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-step">
+              <div class="tl-num">01</div>
+              <div>
+                <h4>先测量再绘制：风格蒸馏</h4>
+                <p>用 <code>Moodreel</code>（<code>intake/measure</code>）实测参考片配色、字号比、贝塞尔缓动与 BPM 写出 <code>STYLE.md + LEDGER.md</code>，搭配 <code>motion-prompt</code> 264 动效词库。</p>
+              </div>
+            </div>
+            <div class="tl-step">
+              <div class="tl-num">02</div>
+              <div>
+                <h4>渲染前合规门禁（animation_gate）</h4>
+                <p>GPU 渲染前先硬拦截：竖屏 <code>safe_bottom &lt; 565px</code>、单行字幕 <code>&gt; 14</code> 字、连续 ≥2 镜纯黑底与非法运镜。</p>
+              </div>
+            </div>
+            <div class="tl-step">
+              <div class="tl-num">03</div>
+              <div>
+                <h4>四大生产引擎按片型路由</h4>
+                <p>支持 <code>moodreel export hyperframes</code> 原生导出、硬件 GPU 逐帧出片，同步输出词级 <code>cues.json</code>。</p>
+              </div>
+            </div>
+            <div class="tl-step">
+              <div class="tl-num">04</div>
+              <div>
+                <h4>帧级复刻对比 + 哈希 QA 留档</h4>
+                <p><code>moodreel diff</code> 核对切点帧差，全部引擎统一 <code>loudnorm I=-13 TP=-1.0 LRA=7</code>，最后生成 <code>QA-&lt;sha8&gt;.json</code>（改一帧即作废）。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="engine-grid">
+            <div class="eng-box"><strong>E-HF · HyperFrames 主力</strong><span>HTML/CSS/GSAP · v0.9.104</span></div>
+            <div class="eng-box"><strong>E-BLK · 口播动效积木</strong><span>18 套像素积木 · 85% 暖底</span></div>
+            <div class="eng-box"><strong>E-ANI · 2D 骨骼动画片</strong><span>2-Bone IK + Rhubarb 口型</span></div>
+            <div class="eng-box"><strong>PIL / 蜂群 / AIGC</strong><span>mg_engine · Remotion · agnes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hybrid Bridge -->
+    <section class="section" data-section="all edit anim">
+      <div class="bridge-stage">
         <div>
-          <h3>前置总拆片（rea-video）× 双线合流（动画 + 剪映 SVIP）</h3>
+          <h3>前置拆片（rea-video）× 双线合流</h3>
           <p>
-            拿到任意爆款参考片，先用 <code>rea-video decompose</code> 逐镜判定「实拍 / AI / 代码渲染」（并可 <code>stems</code> 分离人声与配乐）：
-            代码/MG 镜头经 <code>rea2shots.py</code> + <code>Moodreel</code> 进入 HyperFrames，再经 <code>rendered_clips_to_cut_sheet()</code> → <code>cut_sheet_bridge</code> 与实拍素材一起焊进剪映 SVIP 过 7/7 门禁。
+            拿到任何陌生参考片，先用 <code>rea-video decompose</code> 逐镜判定「实拍 / AI / 代码渲染」并可 <code>stems</code> 剥离人声配乐；代码镜头经 <code>rea2shots.py</code> + <code>Moodreel</code> 进 HyperFrames，再经 <code>rendered_clips_to_cut_sheet()</code> 与实拍一起焊进剪映 SVIP 过 7/7 门禁。
           </p>
         </div>
-        <div class="bridge-flow">
-          <div class="bridge-node">rea-video<br /><span style="color:#FDE68A;font-size:11px;">逐镜定性 + 拆解</span></div>
-          <span class="bridge-arrow">→</span>
-          <div class="bridge-node">Moodreel / HF<br /><span style="color:#93C5FD;font-size:11px;">测量蒸馏 + 渲染</span></div>
-          <span class="bridge-arrow">→</span>
-          <div class="bridge-node">剪映 11.9.7 SVIP<br /><span style="color:#86EFAC;font-size:11px;">7/7 门禁成片交付</span></div>
+        <div class="bridge-chain">
+          <div class="chain-node"><strong>rea-video</strong><span>逐镜定性拆解</span></div>
+          <span style="color:var(--ink-2);font-weight:800;">→</span>
+          <div class="chain-node"><strong>Moodreel / HF</strong><span>实测蒸馏渲染</span></div>
+          <span style="color:var(--ink-2);font-weight:800;">→</span>
+          <div class="chain-node"><strong>剪映 SVIP</strong><span>7/7 门禁交付</span></div>
         </div>
       </div>
     </section>
 
-    <!-- SHARED BRAIN & METRICS -->
+    <!-- Standards & Pitfalls -->
     <section class="section" data-section="all brain">
-      <div class="section-head">
-        <h2 class="section-title">共享大脑与单一真相源（反重力 × 豆包 × WorkBuddy 同口径）</h2>
-        <span class="section-sub">所有脚本直读 3TB <code>metrics.json</code>（离线自动回退仓内只读快照），彻底杜绝口径打架</span>
+      <div class="sec-head">
+        <h2>单一真相源口径 & 已固化的 10 条剪映避坑档案</h2>
+        <span>所有阈值均由 <code>jianying_svip/metrics.py</code> 直读 3TB <code>metrics.json</code>（离线自动回退 M5 快照）</span>
       </div>
-      <div class="brain-grid">
-        <div class="brain-card">
-          <h3>声音硬标准 <span class="pill hybrid">metrics.py</span></h3>
-          <ul class="kv-list">
-            <li><span>制作端目标响度</span><strong>-13 ± 1 LUFS</strong></li>
-            <li><span>硬拦截门禁区间</span><strong>[-15.0, -10.0] LUFS</strong></li>
-            <li><span>真峰值上限</span><strong>≤ -1.0 dBTP</strong></li>
-            <li><span>响度动态范围 LRA</span><strong>5–8 LU（&lt;4 报警）</strong></li>
-            <li><span>人声下 BGM 避让</span><strong>-13 ~ -14 dB（云音乐 vol 0.40）</strong></li>
-          </ul>
+      <div class="split-2">
+        <div class="panel-table">
+          <h3>声音、画幅与跨端标准</h3>
+          <table>
+            <tbody>
+              <tr><th>制作端目标响度</th><td><strong>-13 ± 1 LUFS</strong>（硬门禁 [-15, -10] · TP ≤ -1.0 dBTP）</td></tr>
+              <tr><th>BGM 避让与云音乐</th><td>人声下 <strong>-13 ~ -14 dB</strong>（剪映云音乐 <code>vol=0.40</code>）</td></tr>
+              <tr><th>竖屏安全区与字数</th><td>1080×1920 底部 <strong>≥ 565px</strong> · 单行 <strong>≤ 14 字</strong></td></tr>
+              <tr><th>小红书黄金画幅</th><td><strong>9:16 原生全屏正片 + 单独 3:4 封面</strong>（禁硬裁切头）</td></tr>
+              <tr><th>34 族商用字体</th><td>含 M5 新装：<strong>得意黑 · 霞鹜文楷 · Maple Mono · 未来荧黑</strong></td></tr>
+              <tr><th>跨端启动卡 & 铁律</th><td><code>CROSS_AGENT_BOOTSTRAP.md</code>（含 4 维工程铁律）</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="brain-card">
-          <h3>节奏与画幅标准 <span class="pill edit">3TB L0</span></h3>
-          <ul class="kv-list">
-            <li><span>小红书硬切参考中位</span><strong>26.0 刀/分（1.7s/镜）</strong></li>
-            <li><span>IG 慢片参考中位</span><strong>7.2 刀/分（4.35s/镜）</strong></li>
-            <li><span>硬切占比 / 软过渡上限</span><strong>≥ 65% / ≤ 0.23s</strong></li>
-            <li><span>竖屏底部安全区</span><strong>≥ 565px（1920 高）</strong></li>
-            <li><span>小红书最佳画幅组合</span><strong>9:16 正片 + 3:4 封面</strong></li>
-          </ul>
-        </div>
-        <div class="brain-card">
-          <h3>跨端同步位置 <span class="pill anim">M5 常驻 + 3TB 备份</span></h3>
-          <ul class="kv-list">
-            <li><span>跨端启动卡 + 4 维工程铁律</span><strong>OpenCreator/CROSS_AGENT_BOOTSTRAP.md</strong></li>
-            <li><span>视觉库四层关系私人门户</span><strong>docs/visual-library-portal/index.html</strong></li>
-            <li><span>权威指标（离线自动回退 M5）</span><strong>3TB metrics.json ↔ metrics_snapshot.json</strong></li>
-            <li><span>34 族商用字体 + 4 套新装</span><strong>得意黑 · 霞鹜文楷 · Maple Mono · 未来荧黑</strong></li>
-            <li><span>已激活 & 去重工具栈</span><strong>rea-video + Moodreel + demolab + modern-web</strong></li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <!-- PITFALLS -->
-    <section class="section" data-section="all brain edit">
-      <div class="section-head">
-        <h2 class="section-title">已自动免疫的 10 条剪映 11.9.7 实战大坑（不必再踩第二遍）</h2>
-        <span class="section-sub">全部已固化进代码默认行为与必败负对照测试</span>
-      </div>
-      <div class="pitfall-grid">
-        <div class="pitfall">
-          <div class="pitfall-top"><span class="pitfall-num">#1</span> <code>tim(0.30) == 0</code> 动画归零</div>
-          <p>浮点秒传入会被截断为 0 微秒；引擎全部强制用 <code>sec(0.30)</code> 转字符串，门禁自动拦截 0 时长动画。</p>
-        </div>
-        <div class="pitfall">
-          <div class="pitfall-top"><span class="pitfall-num">#2</span> 11.6+ 忽略 <code>UNIFORM_SCALE</code></div>
-          <p>改写双轴 <code>KFTypeScaleX</code> + <code>KFTypeScaleY</code> 并将 <code>uniform_scale.on=False</code>，推拉运镜 100% 生效。</p>
-        </div>
-        <div class="pitfall">
-          <div class="pitfall-top"><span class="pitfall-num">#3 & #4</span> 悬空引用 & 蒙版字段错位</div>
-          <p>优先加载 <code>aoguai</code> 增强版库杜绝悬空速度引用，自动镜像 <code>masks → common_mask</code> 并开启 <code>enable_video_mask</code>。</p>
-        </div>
-        <div class="pitfall">
-          <div class="pitfall-top"><span class="pitfall-num">#5 & #6</span> AES-256-GCM 加密 & 多实例 HOME 漂移</div>
-          <p>纯 Python 离线加解密（免开剪映/免 Frida），强制锁定真实用户库路径，重启只杀 GUI 绝不误杀 <code>JianyingHubMCP</code>。</p>
-        </div>
-        <div class="pitfall">
-          <div class="pitfall-top"><span class="pitfall-num">#7 & #8</span> 逐字富文本隐身 & <code>TextOutro.渐隐</code> 回弹</div>
-          <p>默认单段样式 + 亮香槟金重点句跳级，取消文字尾帧渐隐，116 条字幕 100% 稳定渲染。</p>
-        </div>
-        <div class="pitfall">
-          <div class="pitfall-top"><span class="pitfall-num">#9 & #10</span> <code>TextBackground</code> 丢失 & 云音乐打包</div>
-          <p>用透明 PNG 深炭黑微金边底托替代被吃掉的文字背景；<code>mac_draft.py</code> 跳过 <code>&lt;cloud://</code> 路径实现免费商用云音乐循环铺满。</p>
+        <div class="panel-table">
+          <h3>剪映 11.9.7 已免疫的 10 条实战大坑</h3>
+          <table>
+            <tbody>
+              <tr><th>#1–#2</th><td>修复 <code>tim(0.30)==0</code> 截断与 11.6+ 忽略 <code>UNIFORM_SCALE</code>（改双轴关键帧）</td></tr>
+              <tr><th>#3–#4</th><td><code>aoguai</code> 分支零悬空引用；自动镜像 <code>masks → common_mask</code></td></tr>
+              <tr><th>#5–#6</th><td>纯 Python AES-256-GCM 离线加解密；锁真实用户库且不误杀 <code>JianyingHubMCP</code></td></tr>
+              <tr><th>#7–#8</th><td>禁用 <code>is_rich_text</code> 逐字隐身写法；默认关闭 <code>TextOutro.渐隐</code> 回弹</td></tr>
+              <tr><th>#9–#10</th><td>PNG 深炭黑底托绕过 <code>TextBackground</code> 丢失；<code>mac_draft.py</code> 跳过 <code>&lt;cloud://</code> 打包</td></tr>
+              <tr><th>开源去重</th><td>跳过重叠的 <code>Agent-S</code> 与 <code>OpenMotion Studio</code>，已启用 <code>modern-web-guidance</code></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
   </main>
 
   <script>
-    const navBtns = document.querySelectorAll('.nav-btn');
+    const PROMPTS = [
+      {
+        tag: '剪辑工作流', cls: 'gold',
+        title: '从素材直接做一条 2K 剪映 SVIP 成片',
+        desc: '自动拆镜、去暗淡黑头、配 34 族免费商用字体与剪映免费时尚云音乐、加防溢边 PNG 小标题卡片，直装剪映并通过 7/7 门禁。',
+        text: '用剪辑工作流帮我做一期新片：素材在 [路径]，主题是 [主题]，先按 Plan Gate 给我分镜节奏、字体和免费可商用 BGM 方案，确认后再装进剪映跑 7/7 门禁。'
+      },
+      {
+        tag: '剪辑精修', cls: 'gold',
+        title: '精修已有剪映草稿（新建 A/B 对比版）',
+        desc: '严格保留原草稿不动，新建 A/B 对比版本：升级商用字体与亮香槟金重点句、加高对比 PNG 深底小标题卡片、换免费可商用时尚云音乐。',
+        text: '基于剪映里的 [草稿名]，保留原稿不动，新建 A/B 两个精修版：升级高级商用字体与金色重点句、加深底卡片小标题、换免费可商用动感云音乐，跑完 7/7 门禁后打开剪映对比。'
+      },
+      {
+        tag: '动画蒸馏', cls: 'cyan',
+        title: '先用 Moodreel 测量参考动画，再蒸馏成新片',
+        desc: '调用 Moodreel（intake/measure）实测参考片配色、字号、缓动贝塞尔与 BPM 写出 STYLE.md + LEDGER.md，再导出 HyperFrames 生成新片并用 diff 验收。',
+        text: '先用 Moodreel（intake + measure）对这条参考动画 [视频路径] 跑像素级配色、字号、缓动贝塞尔与 BPM 测量，把风格蒸馏成 STYLE.md + LEDGER.md，再导出 HyperFrames 工程按我的主题 [新主题] 生成成片，并用 moodreel diff 逐帧验收。'
+      },
+      {
+        tag: '动画原创', cls: 'cyan',
+        title: '用 HyperFrames 生成一条高级 MG 动画短片',
+        desc: 'HTML/CSS/GSAP 确定性 GPU 渲染，渲染前先过 animation_gate（安全区 ≥565px / 单行 ≤14 字 / 反黑底连片），成片后跑 audit-video 体检。',
+        text: '用动画工作流（HyperFrames 主力线）帮我做一条 [30秒] 的竖屏动画短片，主题是 [主题]。先给分镜脚本与视觉方向，过 animation_gate 合规检查后再渲染成片并跑 audit-video 体检。'
+      },
+      {
+        tag: '双线合流', cls: 'ok',
+        title: '前 5 秒高能动画 Hook + 剪映 SVIP 实拍正片',
+        desc: '先用 HyperFrames 生成高完播前 5 秒开场动画，再经 rendered_clips_to_cut_sheet() 接入 cut_sheet_bridge，与实拍素材一起进剪映精修。',
+        text: '帮我走双线合流：先用动画线做前 5 秒高能 Hook 开场动画，再通过 cut_sheet_bridge 拼接我的实拍素材 [路径] 进剪映 SVIP 精修封装，统一 -13 LUFS 响度与字幕风格。'
+      },
+      {
+        tag: '跨端对齐 · 豆包专用', cls: 'ok',
+        title: '让豆包 / WorkBuddy 一键同步反重力统一环境',
+        desc: '不需要在豆包里重复装任何技能！发给豆包（或存入长期记忆），立刻共享 M5 本地引擎、CLI 工具链与 3TB/M5 权威口径。',
+        text: '先读 /Users/tom/Desktop/workspace/OpenCreator/CROSS_AGENT_BOOTSTRAP.md，按里面的 Python 环境、剪辑/动画 CLI 工具、Skill 路径和 3TB/M5 口径与 4 维工程铁律执行任务，不要自己另起炉灶。'
+      }
+    ];
+
+    const tabs = document.querySelectorAll('.console-tab');
+    const cTag = document.getElementById('c-tag');
+    const cTitle = document.getElementById('c-title');
+    const cDesc = document.getElementById('c-desc');
+    const cPrompt = document.getElementById('c-prompt');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const p = PROMPTS[Number(tab.dataset.idx)];
+        cTag.textContent = p.tag;
+        cTag.className = 'tag ' + p.cls;
+        cTitle.textContent = p.title;
+        cDesc.textContent = p.desc;
+        cPrompt.textContent = p.text;
+      });
+    });
+
+    function copyCurrentPrompt() {
+      const btn = document.getElementById('c-copy-btn');
+      navigator.clipboard.writeText(cPrompt.textContent.trim()).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '已复制，直接粘贴即可';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+
+    const navBtns = document.querySelectorAll('.nav-item[data-view]');
     const sections = document.querySelectorAll('[data-section]');
     const panels = document.querySelectorAll('[data-panel]');
-
     navBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         navBtns.forEach(b => b.classList.remove('active'));
@@ -830,19 +567,6 @@
         });
       });
     });
-
-    function copyPrompt(btn) {
-      const text = btn.previousElementSibling.textContent.trim();
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = '已复制，直接粘贴到对话框';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.classList.remove('copied');
-        }, 1800);
-      });
-    }
   </script>
 </body>
 </html>
