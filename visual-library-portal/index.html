@@ -44,7 +44,7 @@
     <section class="flow-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <strong style="font-size:16px;">四层统一架构关系图（点击卡片跳转对应子页面）</strong>
-        <span style="font-size:12px;color:#9CA3AF;">数据版本：2026-11-30 · 仅本地私人使用</span>
+        <span style="font-size:12px;color:#9CA3AF;">数据版本：2026-12-01 (V10.9) · 仅本地私人使用</span>
       </div>
       <div class="flow-row">
         <a class="flow-node" href="layer-1-assets.html">
@@ -62,7 +62,7 @@
         <a class="flow-node" href="layer-3-engines.html">
           <div class="num">LAYER 03 · 制造车间</div>
           <div class="ttl">五大生产引擎层 →</div>
-          <div class="sub">V10.4 Viral IP (主理人口型快切) · E-JY 剪映 · E-BLK · E-HF · E-ANI</div>
+          <div class="sub">V10.9 Viral IP (暖底+公仔口型+8+模态) · E-JY 剪映 · E-BLK · E-HF · E-ANI</div>
         </a>
         <div class="arrow">→</div>
         <a class="flow-node" href="layer-4-delivery.html">
@@ -81,7 +81,7 @@
         <h3>资产参考层</h3>
         <p>解决“画面长什么样、动效叫什么名、声音配什么”。</p>
         <ul class="kv">
-          <li><span>风格/引擎总收录</span><strong>122 套</strong></li>
+          <li><span>风格/引擎总收录</span><strong>132 套 (含 S26/S27)</strong></li>
           <li><span>标准动效/运镜</span><strong>240 词条</strong></li>
           <li><span>口播实战卡片</span><strong>27 张 / 3 版式</strong></li>
           <li><span>连续衔接 / 音效</span><strong>11 套 / 25 类</strong></li>
@@ -104,12 +104,12 @@
 
       <a class="card clickable t-l3" href="layer-3-engines.html">
         <span class="pill l3">Layer 3 · 子页面</span>
-        <h3>四大生产引擎层</h3>
-        <p>按片型路由到唯一对应引擎，前置配 <code>rea-video</code> 与 <code>Moodreel</code>。</p>
+        <h3>五大生产引擎层</h3>
+        <p>按片型路由到唯一对应引擎，前置配 <code>brain_preflight</code>、<code>rea-video</code> 与 <code>Moodreel</code>。</p>
         <ul class="kv">
-          <li><span>E-JY 剪映线</span><strong>19 MCP + CLI</strong></li>
-          <li><span>E-BLK 积木线</span><strong>18 套像素积木</strong></li>
-          <li><span>E-HF 动画主力</span><strong>HyperFrames 0.9</strong></li>
+          <li><span>V10.9 Viral 主力</span><strong>暖底 + RMS 口型 + 8+ 模态</strong></li>
+          <li><span>E-JY 剪映线</span><strong>19 MCP + CLI (7/7 门禁)</strong></li>
+          <li><span>E-BLK / E-HF</span><strong>18 积木 / HyperFrames 0.9</strong></li>
           <li><span>E-ANI 角色动画</span><strong>2D IK + Rhubarb</strong></li>
         </ul>
         <span style="font-size:12.5px;font-weight:700;color:var(--l3);margin-top:auto;">进入 L3 子页面 →</span>
@@ -121,7 +121,7 @@
         <p>真伪闭环的最后一道防线，改一帧旧质检单立刻作废。</p>
         <ul class="kv">
           <li><span>剪映草稿门禁</span><strong>7/7 (capcut-cli)</strong></li>
-          <li><span>动画渲染前门禁</span><strong>animation_gate</strong></li>
+          <li><span>动画渲染前门禁</span><strong>brain_preflight + animation_gate</strong></li>
           <li><span>成片客观体检</span><strong>video_audit.py</strong></li>
           <li><span>哈希绑定留档</span><strong>QA-&lt;sha8&gt;.json</strong></li>
         </ul>
@@ -138,7 +138,7 @@
         <tbody>
           <tr><td><strong>L1 资产参考层</strong></td><td>用什么风格、字体、运镜、音效、角色？</td><td>风格 Token + OpenCreator JSON</td><td><code>query_lib.py --opencreator-json S07</code></td></tr>
           <tr><td><strong>L2 导演规则层</strong></td><td>安全区多少、响度多少、先做什么后做什么？</td><td>18 条红线 + 6 步交接 + <code>metrics.py</code></td><td>反重力 / 豆包同读 <code>CROSS_AGENT_BOOTSTRAP.md</code></td></tr>
-          <tr><td><strong>L3 生产引擎层</strong></td><td>用哪套代码把它真正生成或剪出来？</td><td>剪映草稿 / HyperFrames 工程 / MP4</td><td><code>jianying_svip</code> CLI + <code>hf_engine.py</code></td></tr>
+          <tr><td><strong>L3 生产引擎层</strong></td><td>用哪套代码把它真正生成或剪出来？</td><td>V10.9 成片 / 剪映草稿 / HyperFrames 工程</td><td><code>v10_viral_engine.py</code> + <code>jianying_svip</code> CLI</td></tr>
           <tr><td><strong>L4 门禁交付层</strong></td><td>有没有黑边、隐身字幕、破音或结构损坏？</td><td><code>verify_draft</code> + <code>QA-&lt;sha8&gt;.json</code> + 抗二压母带</td><td>6 项必败负对照 + 剪映 10 条避坑固化</td></tr>
         </tbody>
       </table>

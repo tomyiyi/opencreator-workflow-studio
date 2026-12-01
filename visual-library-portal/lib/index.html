@@ -3,38 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>视觉参考库（私人完整版）</title>
+<title>视觉参考库</title>
 <link rel="stylesheet" href="app/app.css?v=20261130d">
-<style>
-  .priv-bar {
-    background: #14171D; color: #F9FAFB; font-size: 12.5px; font-weight: 600;
-    padding: 8px 20px; display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.12);
-  }
-  .priv-bar .priv-tag {
-    background: #F5C76B; color: #14171D; font-weight: 800; font-size: 11px;
-    padding: 2px 8px; border-radius: 999px; margin-right: 8px;
-  }
-  .priv-bar .priv-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .priv-bar a {
-    color: #E5E7EB; text-decoration: none; padding: 3px 10px; border-radius: 999px;
-    background: rgba(255,255,255,0.08); transition: background 0.15s;
-  }
-  .priv-bar a:hover { background: rgba(255,255,255,0.2); color: #FFF; }
-</style>
 </head>
 <body>
-<div class="priv-bar">
-  <div><span class="priv-tag">OpenCreator</span>已同步全部 122 套风格、240 个实时动效与 18 条硬门禁</div>
-  <div class="priv-links">
-    <a href="../index.html">← 四层总览首页</a>
-    <a href="../layer-1-assets.html">L1 资产</a>
-    <a href="../layer-2-director.html">L2 导演规则</a>
-    <a href="../layer-3-engines.html">L3 四引擎</a>
-    <a href="../layer-4-delivery.html">L4 门禁交付</a>
-    <a href="../../index.html">双工作流看板</a>
-  </div>
-</div>
 <header class="top">
   <div class="top-row">
     <div class="brand">
@@ -57,8 +29,8 @@
   <section id="studio-banner" class="studio-banner" aria-label="OpenCreator 统一架构与动画工业管线">
     <div class="sb-head">
       <div>
-        <span class="sb-badge">🎬 OpenCreator v2.0 · 视频与动画统一架构已同步</span>
-        <h2>四引擎生产底座 + 18 条硬门禁检查清单 + 一键复制可执行 JSON</h2>
+        <span class="sb-badge">🎬 OpenCreator v2.1 · V10.9 动画主引擎与统一架构已同步</span>
+        <h2>五大生产引擎底座 + 18+2 条硬门禁 + 一键复制可执行 JSON</h2>
       </div>
       <div class="sb-actions">
         <button type="button" class="sb-btn primary" data-jump-tab="架构管线">看统一架构管线</button>
@@ -68,10 +40,10 @@
       </div>
     </div>
     <div class="sb-steps">
+      <div class="sb-step"><b>V10.9 · Viral IP 主力</b><span>暖底统一 · 公仔 RMS 口型 · 8+ 动态模态 · brain_preflight</span></div>
       <div class="sb-step"><b>E-JY · 剪映 SVIP</b><span>5,298 资产 · cut_sheet 建草稿 · 7/7 门禁</span></div>
       <div class="sb-step"><b>E-BLK · 口播积木</b><span>18 套像素精校积木 · 85% 暖底 · apple_memo 封面</span></div>
-      <div class="sb-step"><b>E-HF · HyperFrames/MG</b><span>GPU 逐帧渲染 · rea-video 复刻 · 六步交接</span></div>
-      <div class="sb-step"><b>E-ANI · 2D 骨骼动画</b><span>2-Bone IK · Rhubarb 口型同步 · 视差多层合成</span></div>
+      <div class="sb-step"><b>E-HF / E-ANI · 渲染与骨骼</b><span>HyperFrames GPU 逐帧 · 2-Bone IK · Rhubarb 口型</span></div>
     </div>
   </section>
   <p id="hint" class="hint"></p>
@@ -114,21 +86,7 @@
 <script src="vendor/motion-prompt/packs/camera2/pack.js"></script>
 <script src="vendor/motion-prompt/packs/artstyle/pack.js"></script>
 <script src="vendor/motion-prompt/packs/diagram/pack.js"></script>
-<script src="data.js?v=20261130d"></script>
-<script src="app/app.js?v=20261130d"></script>
-<script>
-  // 支持通过 #tab=xxx 从四层子页直接定位到对应 Tab
-  window.addEventListener('DOMContentLoaded', function () {
-    var m = decodeURIComponent(location.hash || '').match(/tab=([^&]+)/);
-    if (m) {
-      setTimeout(function () {
-        var btn = Array.from(document.querySelectorAll('#tabs button, [data-tab]')).find(function (el) {
-          return (el.textContent || '').indexOf(m[1]) !== -1 || el.dataset.tab === m[1];
-        });
-        if (btn) btn.click();
-      }, 60);
-    }
-  });
-</script>
+<script src="data.js?v=20261130e"></script>
+<script src="app/app.js?v=20261130e"></script>
 </body>
 </html>
