@@ -258,8 +258,51 @@
 
     .hidden { display: none !important; }
 
+    /* v2.3 Milestone Showcase & Native Lightbox */
+    .v23-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; margin-bottom: 24px; }
+    .v23-card {
+      background: var(--surface); border-radius: 24px; padding: 24px;
+      box-shadow: var(--shadow-ambient); display: flex; flex-direction: column; gap: 14px;
+    }
+    .v23-card h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .v23-card p { font-size: 13.5px; color: var(--ink-2); }
+    .v23-img-btn {
+      border: 0; padding: 0; background: transparent; cursor: zoom-in;
+      border-radius: 16px; overflow: hidden; display: block; width: 100%;
+      box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.14);
+      transition: transform 0.22s var(--ease);
+    }
+    .v23-img-btn:hover { transform: translateY(-3px); }
+    .v23-img-btn img { width: 100%; height: auto; display: block; }
+    .v23-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin: 22px 0;
+    }
+    .v23-step {
+      background: var(--surface); border-radius: 18px; padding: 18px 20px;
+      box-shadow: var(--shadow-ambient);
+    }
+    .v23-step .sn { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--primary); }
+    .v23-step strong { display: block; font-size: 15px; margin: 4px 0; }
+    .v23-step span { font-size: 13px; color: var(--ink-2); }
+    .roadmap-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+    .roadmap-item {
+      background: var(--surface); border-radius: 18px; padding: 20px;
+      box-shadow: var(--shadow-ambient); border-left: 4px solid var(--primary);
+    }
+    .roadmap-item strong { display: block; font-size: 15px; margin-bottom: 6px; }
+    .roadmap-item p { font-size: 13.5px; color: var(--ink-2); }
+    dialog.lightbox {
+      margin: auto; border: none; border-radius: 20px; padding: 16px;
+      background: #FFFFFF; max-width: min(1160px, 94vw); max-height: 92vh;
+      box-shadow: 0 36px 90px rgba(15, 23, 42, 0.35);
+    }
+    dialog.lightbox::backdrop { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px); }
+    dialog.lightbox img { max-width: 100%; max-height: 80vh; border-radius: 12px; display: block; margin: 0 auto; }
+    .lb-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+
     @media (max-width: 960px) {
-      .workbench, .dual, .bridge-ribbon, .spec-grid { grid-template-columns: 1fr; }
+      .workbench, .dual, .bridge-ribbon, .spec-grid, .v23-grid { grid-template-columns: 1fr; }
       .bridge-arrow { transform: rotate(90deg); }
       .topbar-inner { border-radius: 20px; }
     }
@@ -274,10 +317,11 @@
       </div>
       <nav class="nav" role="tablist">
         <button class="nav-btn active" data-view="all">全景</button>
+        <button class="nav-btn" data-view="v23">v2.3 里程碑 & 99封面</button>
         <button class="nav-btn" data-view="edit">剪辑 SVIP</button>
         <button class="nav-btn" data-view="anim">动画生成</button>
         <button class="nav-btn" data-view="brain">标准与避坑</button>
-        <a class="nav-btn nav-portal" href="visual-library-portal/index.html?v=20261130pro">视觉库四层架构 →</a>
+        <a class="nav-btn nav-portal" href="visual-library-portal/index.html?v=20261202">视觉库四层架构 →</a>
       </nav>
     </div>
   </header>
@@ -285,14 +329,14 @@
   <main class="wrap">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-eyebrow">OpenCreator v2.2 · V11 高审美动画引擎 + GPT-SoVITS tom e8 · 全 Agent 统一底座</div>
-      <h1>说清你想做什么片，两条产线直接交付。</h1>
+      <div class="hero-eyebrow">OpenCreator v2.3 · 2026-12-02 实测里程碑 · V12.5 2K60 + Cover OS 99 + 三底座合体</div>
+      <h1>从参考拆解到 2K 60fps 成片与 99 套封面，全链路跑通。</h1>
       <p>
-        剪辑线直写剪映 11.9.7 并过 7/7 门禁；动画线以 <code>V11 高审美 SVG 引擎</code>（先声后拍 + <code>tom e8</code>）与 <code>V10.10 Viral IP</code> 为双主力，配合 <code>brain_preflight</code> 预检与 4×3 拼图审片，统一遵循 3TB <code>metrics.json</code> 唯一口径。
+        叠加 <code>gemini-frontend-design</code> + <code>modern-web-guidance</code> + <code>motion-prompt</code> 三底座；V12.5 引擎 4 线程直出 2K60 真实 UI 信息动画，配套 <strong>Cover OS 99 套独立封面库</strong>（首期定稿 <code>#03 vibe 实操版</code>）与 <code>MiniCPM-V-4.7</code> 自动视觉审片。
       </p>
       <div class="hero-cta">
-        <a class="btn-primary" href="visual-library-portal/index.html?v=20261202pro">进入视觉库四层架构 →</a>
-        <a class="btn-soft" href="visual-library-portal/lib/index.html?v=20261202pro">打开 132 套风格与 240 个实时动效</a>
+        <a class="btn-primary" href="#milestone-v23">查看 v2.3 实测成果与 99 宫格 ↓</a>
+        <a class="btn-soft" href="visual-library-portal/index.html?v=20261202">进入视觉库四层架构 →</a>
       </div>
     </section>
 
@@ -314,6 +358,8 @@
           <button class="wb-tab" data-idx="3"><strong>4. 原创 HyperFrames MG 短片</strong><span>动画线 · 合规门禁与 -13 LUFS</span></button>
           <button class="wb-tab" data-idx="4"><strong>5. 动画 Hook + 实拍进剪映</strong><span>双线合流 · cut_sheet_bridge</span></button>
           <button class="wb-tab" data-idx="5"><strong>6. 让豆包一键对齐统一环境</strong><span>跨端同步 · 零重复装技能</span></button>
+          <button class="wb-tab" data-idx="6"><strong>7. 一键渲染 V12.5 2K60 教程大片</strong><span>主力引擎 · 8 大真实 UI + 自动审片</span></button>
+          <button class="wb-tab" data-idx="7"><strong>8. 调用 Cover OS 99 出封面/动态片头</strong><span>99 套流派 · 3:4 / 16:9 / 60fps MP4</span></button>
         </div>
         <div class="wb-stage">
           <div>
@@ -421,11 +467,86 @@
           <li><span>坑 #5–#6 · 加密与隔离</span><strong>纯 Python AES-256-GCM + 不误杀 MCP</strong></li>
           <li><span>坑 #7–#8 · 字幕防隐身</span><strong>禁用逐字 is_rich_text + 关闭尾部渐隐</strong></li>
           <li><span>坑 #9–#10 · 底托与云音乐</span><strong>PNG 实体底托 + 跳过 &lt;cloud:// 打包</strong></li>
+          <li><span>坑 #13 · 封面防退化（新固化）</span><strong>严禁无字纯画/PPT 框，必过像素自检 + 抠图羽化</strong></li>
           <li><span>开源去重决策</span><strong>跳过重叠的 Agent-S 与 OpenMotion Studio</strong></li>
         </ul>
       </div>
     </section>
+
+    <!-- v2.3 Milestone Section -->
+    <section class="section" id="milestone-v23" data-section="all v23">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 · 2026-12-02 实测里程碑（v2.3）</div>
+          <h2>整体工作思路、7 步端到端流程与 Cover OS 99 成果墙</h2>
+        </div>
+        <p>所有画面均来自真实渲染输出（点击任意图片可原生弹窗高清放大）。知识库已三端同步至仓库、M5 Obsidian 与 3TB NAS。</p>
+      </div>
+
+      <div class="v23-grid">
+        <div class="v23-card">
+          <h3>首期上线定稿封面 · #03 vibe 实操版</h3>
+          <p>亮白放射绿光底纹 + 翡翠绿大标 + 橙红【实操版】印章 + 透明抠图汤姆公仔 + 3 张真实 V12.5 2K 正片卡片（同步支持 3:4 抖音主页与 16:9 横屏片头）。</p>
+          <button class="v23-img-btn" onclick="openLightbox('assets/selected-cover-vibe-3x4.jpg','首期上线封面 · #03 vibe 实操版（3:4 抖音主页）')">
+            <img src="assets/selected-cover-vibe-3x4.jpg" alt="首期选定封面 vibe 实操版" loading="lazy" />
+          </button>
+        </div>
+        <div class="v23-card">
+          <h3>V12.5 2K 60fps 正片实测抽帧（MiniCPM-V PASS）</h3>
+          <p>真 2K <code>2560×1440 @60fps</code>，<code>47.16s</code>，<code>-12.2 LUFS</code>，含代码分屏、4 卡矩阵、Studio 动态滑块、SRT 逐词高亮与统一字体 <code>brand-outro</code>，零报错零遮挡。</p>
+          <button class="v23-img-btn" onclick="openLightbox('assets/v12_5-contact-sheet.jpg','V12.5 2K 60fps 编辑部正片抽帧总览（MiniCPM-V-4.7 PASS）')">
+            <img src="assets/v12_5-contact-sheet.jpg" alt="V12.5 2K60 正片抽帧" loading="lazy" />
+          </button>
+        </div>
+      </div>
+
+      <div class="v23-card" style="margin-bottom:28px;">
+        <h3>Cover OS 99 · 全部 99 套独立封面全景大师墙（33 秒 4 并发实测跑通）</h3>
+        <p>覆盖 9 大赛道 × 11 套独立骨架（抖音爆款 / 潮流高定 / 科技极客 / 电影叙事 / 小红书图文 / 商业财经 / 油管B站 / IP创意 / 生活美学），叠加 <code>gemini-frontend-design</code> + <code>modern-web-guidance</code>（<code>in oklab</code>）+ <code>motion-prompt</code>（支持 <code>--animate</code> 直出 60fps 动态片头）。</p>
+        <button class="v23-img-btn" onclick="openLightbox('assets/gallery-99-master.jpg','OpenCreator Cover OS 99 全景大师墙（11×9 · 99/99 实测跑通）')">
+          <img src="assets/gallery-99-master.jpg" alt="Cover OS 99 九十九宫格总览" loading="lazy" />
+        </button>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:14px;">
+        <div>
+          <div class="sec-kicker">端到端 7 步 SOP</div>
+          <h2 style="font-size:24px;">参考驱动 → 三底座叠加 → 先声后拍 → 双门禁交付</h2>
+        </div>
+      </div>
+      <div class="v23-steps">
+        <div class="v23-step"><div class="sn">STEP 01</div><strong>参考采集与蒸馏</strong><span>ego-browser + distill_video + MiniCPM-V 拆解爆款结构</span></div>
+        <div class="v23-step"><div class="sn">STEP 02</div><strong>分镜脚本与 Plan Gate</strong><span>storyboard.json 定义 8 大真实 UI 载体与片头片尾</span></div>
+        <div class="v23-step"><div class="sn">STEP 03</div><strong>先声后拍锁时</strong><span>GPT-SoVITS tom e8 + Whisper + 61 CC0 音效侧链</span></div>
+        <div class="v23-step"><div class="sn">STEP 04</div><strong>2K60 并行无损渲染</strong><span>V12.5 4-Worker PNG 合成，杜绝录屏糊屏</span></div>
+        <div class="v23-step"><div class="sn">STEP 05</div><strong>Cover OS 99 封面与片头</strong><span>99 套独立流派 + motion-prompt 60fps 动态开场</span></div>
+        <div class="v23-step"><div class="sn">STEP 06</div><strong>音视频 + 视觉双门禁</strong><span>audit-video + MiniCPM-V-4.7 + 人工像素复核零瑕疵</span></div>
+        <div class="v23-step"><div class="sn">STEP 07</div><strong>多平台分发与记忆回写</strong><span>5 平台上线 + 经验 E01–E13 同步 M5 / 3TB / GitHub</span></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:36px;margin-bottom:10px;">
+        <div>
+          <div class="sec-kicker">下阶段 5 大高杠杆迭代</div>
+          <h2 style="font-size:24px;">从「靠上线主流」进阶到「头部爆款工业化」</h2>
+        </div>
+      </div>
+      <div class="roadmap-list">
+        <div class="roadmap-item"><strong>1. #03 vibe 动态开场接入 V12.5 正片</strong><p>将选定的 vibe 16:9 封面加上 motion-prompt 2.2s 动态入场，无缝拼接 8 镜正片与已认可的 brand-outro 出终极上线版。</p></div>
+        <div class="roadmap-item"><strong>2. Cover OS 99 全量 16:9 响应式 + 换题</strong><p>打通 #13–#99 全部自定义标题参数与 16:9 横屏布局，一句标题 10 秒出齐 3:4 + 16:9 双平台封面。</p></div>
+        <div class="roadmap-item"><strong>3. 3TB 高定主视觉底图资产池</strong><p>按 9 大赛道各补充 3–5 张无字高定摄影 / 3D 渲染底图存 3TB，彻底放大 99 套封面的视觉多样性。</p></div>
+        <div class="roadmap-item"><strong>4. 真人克隆音色与微交互音效卡点</strong><p>接入本机 GPT-SoVITS tom e8 真人音色，并将 61 个 CC0 音效细化到打字/滑块/翻页微事件。</p></div>
+        <div class="roadmap-item"><strong>5. 发布后 CTR 实测数据回流飞轮</strong><p>上线后将抖音/小红书点击率与完播率写回 catalog.json，自动沉淀账号转化率 Top 10 封面母版。</p></div>
+      </div>
+    </section>
   </main>
+
+  <dialog class="lightbox" id="lightbox" onclick="if(event.target===this)this.close()">
+    <img id="lb-img" alt="" />
+    <div class="lb-foot">
+      <span id="lb-cap"></span>
+      <button class="btn-primary" style="padding:8px 18px;" onclick="document.getElementById('lightbox').close()">关闭</button>
+    </div>
+  </dialog>
 
   <script>
     const PROMPTS = [
@@ -464,8 +585,27 @@
         title: '让豆包 / WorkBuddy 一键同步反重力统一环境',
         desc: '不需要在豆包里重复装任何技能！发给豆包（或存入长期记忆），立刻共享 M5 本地引擎、CLI 工具链与 3TB/M5 权威口径。',
         text: '先读 /Users/tom/Desktop/workspace/OpenCreator/CROSS_AGENT_BOOTSTRAP.md，按里面的 Python 环境、剪辑/动画 CLI 工具、Skill 路径和 3TB/M5 口径与 4 维工程铁律执行任务，不要自己另起炉灶。'
+      },
+      {
+        tag: 'V12.5 2K60 主力', cls: 'blue',
+        title: '用 V12.5 引擎一键生成 2K 60fps 编辑部信息动画',
+        desc: '8 大真实 UI 载体（代码分屏/4卡矩阵/Studio滑块/SRT同步）+ 4-Worker 无损并行渲染 + MiniCPM-V-4.7 自动视觉审片。',
+        text: '使用 projects/opencreator-v12-editorial/ 引擎制作一期 2K 60fps 横屏教程动画，主题是 [主题]，保留统一字体 brand-outro，跑完 scripts/build_v12.sh 后过 audit-video 与 MiniCPM-V-4.7 门禁。'
+      },
+      {
+        tag: 'Cover OS 99', cls: 'green',
+        title: '调用 Cover OS 99 定制 2K 封面或 60fps 动态片头',
+        desc: '99 套独立流派任意编号定制标题，叠加 gemini-frontend-design + modern-web-guidance + motion-prompt，支持 3:4 / 16:9 / MP4。',
+        text: '调用 projects/opencreator-v12-editorial/cover-os-99/render_one.mjs，用编号 [#03 vibe 或任意 1-99 编号] 为我的新视频 [标题] 生成 3:4 抖音 2K 封面与 16:9 2.2秒 60fps 动态片头。'
       }
     ];
+
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap || '';
+      lb.showModal();
+    }
 
     const wbTabs = document.querySelectorAll('.wb-tab');
     const cTag = document.getElementById('c-tag');
