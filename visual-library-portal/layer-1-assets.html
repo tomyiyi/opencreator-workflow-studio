@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>L1 资产参考层 · 视觉参考库私人门户</title>
-  <link rel="stylesheet" href="portal.css?v=20261130pro" />
+  <title>L1 资产参考层 · 视觉参考库公开参考页</title>
+  <link rel="stylesheet" href="portal.css?v=director03" />
 </head>
 <body>
   <header class="topbar">
@@ -26,14 +26,15 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow">LAYER 01 · 上游选型与视觉弹药库</div>
-        <h1>资产参考层：风格、动效、人物、卡片与音效</h1>
-        <p>本地数据源位于 <code>/Users/tom/Desktop/workspace/visual-reference-library/data.js</code>，提供 122 套风格/引擎、240 个 Motion Prompt 标准词条、27 张口播卡片与 25 类音效。</p>
+        <div class="eyebrow">01 / REFERENCE</div>
+        <h1>从画面、版式和声音开始</h1>
+        <p>用下面的来源和索引挑参考。先记清条目、来源与许可，再交给下一层，不把「看过」记成「可商用」。</p>
       </div>
       <div class="ext-links">
-        <a class="btn primary" href="lib/index.html#tab=风格">进入私人交互库 · 浏览全部 122 套风格与 240 动效 →</a>
+        <a class="btn primary" href="lib/index.html#tab=风格">进入交互参考库 · 浏览 132 个风格条目与 240 个动效条目 →</a>
       </div>
     </section>
+    <div class="director-bridge"><a href="../index.html#library-index">← 回导演台</a><div><b>输入：片型、观众、情绪和画幅。</b><p>交付：一张参考板，包含来源、选用理由和许可待办。</p><small>目录条数随版本和分类口径变化；同名条目不重复计为能力。</small><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#library">对照已验证的资料组 <span aria-hidden="true">↗</span></a></div></div>
 
     <section class="grid-3">
       <div class="card t-l1">
@@ -93,10 +94,10 @@
       <table>
         <thead><tr><th>用途</th><th>命令</th></tr></thead>
         <tbody>
-          <tr><td>列出全部风格</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --list-styles</code></td></tr>
-          <tr><td>导出某风格可执行 JSON</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --opencreator-json S07</code></td></tr>
-          <tr><td>查询指定动效/运镜规格</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --motion 001</code></td></tr>
-          <tr><td>关键词搜索风格/动效</td><td><code>python3 /Users/tom/Desktop/workspace/visual-reference-library/query_lib.py --search "推镜"</code></td></tr>
+          <tr><td>列出全部风格</td><td><code>python3 lib/query_lib.py --list-styles</code></td></tr>
+          <tr><td>导出某风格可执行 JSON</td><td><code>python3 lib/query_lib.py --opencreator-json S07</code></td></tr>
+          <tr><td>查询指定动效/运镜规格</td><td><code>python3 lib/query_lib.py --motion 001</code></td></tr>
+          <tr><td>关键词搜索风格/动效</td><td><code>python3 lib/query_lib.py --search "推镜"</code></td></tr>
         </tbody>
       </table>
     </div>

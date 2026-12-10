@@ -1076,6 +1076,19 @@
       .wb-stage { padding: 20px; }
       .hero-kpi { grid-template-columns: 1fr; gap: 10px; }
     }
+
+  .scope-link{display:inline-block;margin:6px 0 12px;color:var(--accent);font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:.2em}.scope-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.hero-img-btn img{object-fit:contain}.v23-step .scope-link span{display:inline}
+  /* Director field guide: editorial index, scene contracts and evidence routes. */
+  .wrap,.masthead-inner{max-width:1320px}.hero{gap:clamp(24px,5vw,84px);align-items:center}
+  .hero h1{font-size:clamp(42px,5.6vw,84px);line-height:1.08;letter-spacing:-.066em}.hero h1 em{color:var(--accent);font-style:normal}
+  .hero-kpi{border-top:1px solid var(--rule);padding-top:14px}.hero-frame{border-radius:4px 4px 14px 4px}
+  .editor-index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule-strong);margin:20px 0 30px}
+  .editor-index a{padding:14px 8px;color:var(--accent);font:600 12px var(--font-mono)}.editor-index b{display:block;margin-top:5px;font:700 15px var(--font-sans);color:var(--ink)}
+  .task-contract{display:grid;gap:7px;margin:14px 0 10px;border-left:2px solid var(--accent);padding-left:12px}.task-contract div{display:grid;grid-template-columns:5em 1fr;gap:6px}.task-contract dt{font-size:12px;font-weight:750;color:var(--ink-2)}.task-contract dd{font-size:13px;margin:0;line-height:1.5}
+  .layer-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule-strong)}.layer-strip a{padding:20px 15px}.layer-strip a+a{border-left:1px solid var(--rule)}.layer-strip small{font:600 11px var(--font-mono);color:var(--accent)}.layer-strip strong,.layer-strip span{display:block}.layer-strip strong{font:700 22px var(--font-serif);margin:8px 0}.layer-strip span{font-size:14px;color:var(--ink-2)}
+  .editor-index a:hover,.layer-strip a:hover{background:var(--paper-muted)}#workbench-sec,#library-index,#production,#milestone-v23,#qa-handbook{scroll-margin-top:6rem}
+  @media(max-width:740px){.hero h1{font-size:clamp(39px,9vw,52px)}.editor-index{grid-template-columns:repeat(3,1fr)}.editor-index a{padding:9px 5px}.layer-strip{grid-template-columns:1fr 1fr}.layer-strip a{padding:12px 8px}.layer-strip a:nth-child(3){border-left:none}.hero-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi-item strong{font-size:26px}.kpi-item span{font-size:11px}}
+
   </style>
 </head>
 <body>
@@ -1095,12 +1108,12 @@
           <span class="brand-seal">OC</span>
           OpenCreator Studio
         </div>
-        <span class="issue-tag">VOL. 2.4 · 2026-12</span>
+        <span class="issue-tag">FIELD GUIDE / 03</span>
       </div>
 
-      <nav class="nav" role="tablist">
+      <nav class="nav" aria-label="按产线筛选">
         <button class="nav-btn active" data-view="all">全景</button>
-        <button class="nav-btn" data-view="v23">v2.4 里程碑 & 99封面</button>
+        <button class="nav-btn" data-view="v23">作品与封面</button>
         <button class="nav-btn" data-view="edit">剪辑 SVIP</button>
         <button class="nav-btn" data-view="anim">动画生成</button>
         <button class="nav-btn" data-view="brain">标准与避坑</button>
@@ -1119,29 +1132,12 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="hero-kicker">OpenCreator v2.4 · 暖纸瑞士编辑部工作台</div>
-        <h1>从参考拆解到 2K 60fps 成片与 99 套封面，全链路跑通。</h1>
-        <p class="hero-lead">
-          叠加 <code>gemini-frontend-design</code> + <code>modern-web-guidance</code> + <code>motion-prompt</code> 三底座；<strong>M5 Turbo V2</strong> 8 并发硬件编码（<code>2K60 51.7s</code> / <code>--draft 16.1s</code>），配套 <strong>Cover OS 99 + 4 端原生无裁切一键导出</strong>、<code>md2wechat 3.0</code> + <code>ego_publish_v2.mjs</code> 全网分发闭环与 <strong>E01–E17</strong> 避坑硬门禁。
-        </p>
+        <div class="hero-kicker">OPENCREATOR / 导演工作手册 · 03</div>
+        <h1>从一句需求，<br><em>到一条可验的片。</em></h1>
+        <p class="hero-lead">先选要交付的作品，再定镜头和素材。这本导演手册帮你写清要求；要看 M5 实际出了什么，去对应的私有验收页看样片与记录。</p>
 
-        <div class="hero-kpi">
-          <div class="kpi-item">
-            <strong>51.7s</strong>
-            <span>M5 Turbo V2 · 2K60 出片</span>
-          </div>
-          <div class="kpi-item">
-            <strong>99 套</strong>
-            <span>Cover OS 独立流派封面</span>
-          </div>
-          <div class="kpi-item">
-            <strong>E01–E17</strong>
-            <span>全链路实坑硬门禁</span>
-          </div>
-        </div>
-
-        <div class="hero-cta">
-          <a class="btn-primary" href="#workbench-sec">打开参数化指令台 ↓</a>
+        <div class="hero-kpi"><div class="kpi-item"><strong>02</strong><span>剪辑与动画产线</span></div><div class="kpi-item"><strong>08</strong><span>可填写的导演场景</span></div><div class="kpi-item"><strong>04</strong><span>视觉参考库层级</span></div></div><div class="hero-cta">
+          <a class="btn-primary" href="#workbench-sec">选择导演场景 ↓</a>
           <a class="btn-soft" href="#milestone-v23">检视 Cover OS 99 成果墙</a>
         </div>
       </div>
@@ -1151,9 +1147,9 @@
           <div class="frame-tabs" id="hero-tabs">
             <button class="frame-tab active" data-src="assets/selected-cover-vibe-16x9.jpg" data-cap="首期上线封面 · #03 vibe 实操版（16:9 横屏片头）">16:9 片头</button>
             <button class="frame-tab" data-src="assets/selected-cover-vibe-3x4.jpg" data-cap="首期上线封面 · #03 vibe 实操版（3:4 抖音主页）">3:4 封面</button>
-            <button class="frame-tab" data-src="assets/v12_5-contact-sheet.jpg" data-cap="V12.5 2K 60fps 编辑部正片抽帧总览（MiniCPM-V-4.7 PASS）">2K60 抽帧</button>
+            <button class="frame-tab" data-src="assets/v12_5-contact-sheet.jpg" data-cap="V12.5 2K 60fps 编辑部正片抽帧总览（历史成片联系表，非播放器）">成片抽帧</button>
           </div>
-          <span class="pass-stamp">MiniCPM-V PASS</span>
+          <span class="pass-stamp">历史作品</span>
         </div>
         <button class="hero-img-btn" id="hero-zoom-btn" onclick="openLightbox(this.dataset.src, this.dataset.cap)" data-src="assets/selected-cover-vibe-16x9.jpg" data-cap="首期上线封面 · #03 vibe 实操版（16:9 横屏片头）">
           <img id="hero-preview-img" src="assets/selected-cover-vibe-16x9.jpg" alt="OpenCreator 真实渲染作品预览" />
@@ -1165,14 +1161,15 @@
       </div>
     </section>
 
+    <nav class="editor-index" aria-label="导演手册目录"><a href="#workbench-sec">01 <b>导演指令</b></a><a href="#production">02 <b>两条产线</b></a><a href="#library-index">03 <b>视觉资料库</b></a><a href="#milestone-v23">04 <b>作品与封面</b></a><a href="#qa-handbook">05 <b>验收手册</b></a></nav>
     <!-- 01. Command Workbench -->
     <section class="section reveal-on-scroll" id="workbench-sec" data-section="all edit anim">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">01 · 参数化指令工作台</div>
-          <h2>点选场景并填入变量，一键复制标准导演指令</h2>
+          <h2>选场景，写一张制作任务单</h2>
         </div>
-        <p>自动识别指令中的 <code>[占位符]</code>，实时替换并高亮预览，直接粘贴给反重力或豆包。</p>
+        <p>下面 8 个场景各有输入、交付件和验收条件。填写示例变量后可复制导演指令；本页只生成文字，不会上传素材或执行命令。</p>
       </div>
 
       <div class="workbench">
@@ -1191,8 +1188,8 @@
           <div>
             <span class="wb-pill orange" id="c-tag">剪辑工作流</span>
             <h3 id="c-title">从素材直接做一条 2K 剪映 SVIP 成片</h3>
-            <p id="c-desc" style="color:var(--ink-2);font-size:14px;">自动拆镜、去暗淡黑头、配 34 族免费商用字体与剪映免费时尚云音乐、加防溢边 PNG 小标题卡片，直装剪映并通过 7/7 门禁。</p>
-            <div class="wb-vars" id="wb-vars"></div>
+            <p id="c-desc" style="color:var(--ink-2);font-size:14px;">给已有素材设计一条剪辑线，先确认片型与授权，再决定剪点、字体、音乐。网页不会替你安装草稿。</p>
+            <dl class="task-contract" id="task-contract" aria-label="场景执行说明"></dl><a class="scope-link" id="scene-receipt" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-finishing" referrerpolicy="no-referrer" rel="noreferrer">核对剪辑交接边界 ↗</a><div class="wb-vars" id="wb-vars"></div>
             <div class="wb-prompt" id="c-prompt"></div>
           </div>
           <div class="wb-foot">
@@ -1205,13 +1202,13 @@
     </section>
 
     <!-- 02. Dual Workflows -->
-    <section class="section reveal-on-scroll" data-section="all edit anim">
+    <section id="production" class="section reveal-on-scroll" data-section="all edit anim">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">02 · 两条核心产线</div>
-          <h2>每一步怎么执行的，清楚透明</h2>
+          <h2>素材剪成片，还是从零做动画？</h2>
         </div>
-        <p>先给方案（Plan Gate）→ 确定性编译 → 自动化门禁与必败负对照。</p>
+        <p>有实拍和草稿走剪辑线，有数据或故事板走动画线。每条线分清制作方法和已经验证的交付件。</p>
       </div>
 
       <div class="dual">
@@ -1223,14 +1220,15 @@
               </div>
               <h3>剪辑与剪映 SVIP 产线</h3>
             </div>
-            <span class="wb-pill orange" style="margin:0;">7/7 门禁</span>
+            <span class="wb-pill orange" style="margin:0;">剪辑线 / 检查清单</span>
           </div>
           <ol class="flow-steps">
             <li><span class="step-dot orange-dot">1</span><div><h4>定结构与分镜表</h4><p>按小红书 26 刀/分或 IG 7.2 刀/分生成 <code>cut_sheet.json</code>，接入 <code>camera_curves.py</code> 非线性运镜。</p></div></li>
-            <li><span class="step-dot orange-dot">2</span><div><h4>防坑编译进剪映 11.9.7</h4><p>30fps 帧对齐、切掉暗黑头、透明 PNG 深底卡片绕开背景丢失 Bug，自适应字号防溢边。</p></div></li>
-            <li><span class="step-dot orange-dot">3</span><div><h4>可商用资产 + 离线加解密</h4><p>34 族商用字体 + 免费时尚云音乐循环闪避 + 5,298 SVIP 资产，<code>O_EXCL</code> 互斥锁安全装入。</p></div></li>
-            <li><span class="step-dot orange-dot">4</span><div><h4>7/7 门禁 + 成片客观体检</h4><p><code>verify_draft</code> 联合 <code>capcut-cli v0.32.0</code> 验结构；导出后 <code>video_audit.py</code> 查响度与全边黑条。</p></div></li>
+            <li><span class="step-dot orange-dot">2</span><div><h4>编排镜头与草稿</h4><p>30fps 帧对齐、切掉暗黑头、透明 PNG 深底卡片绕开背景丢失 Bug，自适应字号防溢边。</p></div></li>
+            <li><span class="step-dot orange-dot">3</span><div><h4>核对字体、音乐与素材许可</h4><p>交接单列出来源与授权。软件自带或免费不等于可商用；缺少授权的素材先换占位。</p></div></li>
+            <li><span class="step-dot orange-dot">4</span><div><h4>分别验证工程与导出文件</h4><p><code>verify_draft</code> 联合 <code>capcut-cli v0.32.0</code> 验结构；导出后 <code>video_audit.py</code> 查响度与全边黑条。</p></div></li>
           </ol>
+        <aside class="mg-chart-pilot" id="mg-finishing-entry"><div class="sec-kicker">PILOT 02 / 时间线 → 工程</div><h4>字幕、透明贴片与剪辑交接</h4><p>核对字幕是否越界、叠加区域是否真的透明、移目录后能否重开工程。MLT 的结果不能代替剪映或达芬奇验收。</p><a class="btn-soft" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-finishing" rel="noreferrer" referrerpolicy="no-referrer">打开后期交接与验收 <span aria-hidden="true">↗</span></a></aside>
         </div>
 
         <div class="wf-surface" data-panel="anim">
@@ -1241,27 +1239,21 @@
               </div>
               <h3>动画 / MG / AI 视频产线</h3>
             </div>
-            <span class="wb-pill blue" style="margin:0;">4 大引擎</span>
+            <span class="wb-pill blue" style="margin:0;">动画线 / 引擎路由</span>
           </div>
           <ol class="flow-steps">
             <li><span class="step-dot blue-dot">1</span><div><h4>先测量再绘制（Moodreel）</h4><p>实测参考片配色、字号、贝塞尔缓动与 BPM 写出 <code>STYLE.md + LEDGER.md</code>，搭配 <code>motion-prompt</code>。</p></div></li>
             <li><span class="step-dot blue-dot">2</span><div><h4>渲染前合规门禁</h4><p><code>animation_gate</code> 拦截底部安全区 <code>&lt; 565px</code>、单行 <code>&gt; 14</code> 字与连续纯黑底。</p></div></li>
             <li><span class="step-dot blue-dot">3</span><div><h4>按片型路由四大引擎</h4><p>支持 <code>moodreel export hyperframes</code> 原生导出、硬件 GPU 逐帧出片并输出 <code>cues.json</code>。</p></div></li>
-            <li><span class="step-dot blue-dot">4</span><div><h4>帧级对比 + 哈希 QA 留档</h4><p><code>moodreel diff</code> 查切点帧差，统一 <code>loudnorm I=-13</code>，生成 <code>QA-&lt;sha8&gt;.json</code>。</p></div></li>
+            <li><span class="step-dot blue-dot">4</span><div><h4>逐帧验证，再留存导出回执</h4><p><code>moodreel diff</code> 查切点帧差，统一 <code>loudnorm I=-13</code>，生成 <code>QA-&lt;sha8&gt;.json</code>。</p></div></li>
           </ol>
           <div class="engine-pills">
             <span class="epill">E-HF · HyperFrames v0.9.104</span>
             <span class="epill">E-BLK · 18 套口播积木</span>
             <span class="epill">E-ANI · 2D 骨骼 IK + Rhubarb</span>
-            <span class="epill">PIL / 蜂群 / Agnes 生图</span>
+            <span class="epill">图像底稿 / 素材准备</span>
           </div>
-          <aside class="mg-chart-pilot" id="mg-chart-entry" aria-labelledby="mg-chart-entry-title">
-            <div class="sec-kicker">OPERATOR PILOT · 动画 / MG</div>
-            <h4 id="mg-chart-entry-title">中文数据图表</h4>
-            <p>把一组数字做成动态柱状图。需求和数据在私有工作台填写；公开页不收集，也不会启动渲染。</p>
-            <a class="btn-soft" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-chart-pilot" rel="noreferrer" referrerpolicy="no-referrer">进入私有执行与验收页 <span aria-hidden="true">→</span></a>
-            <small>需要已获授权的 ChatGPT 账号。</small>
-          </aside>
+          <aside class="mg-chart-pilot" id="mg-chart-entry"><div class="sec-kicker">PILOT 01 / 数据 → 动画</div><h4>中文数据图表</h4><p>将分类和值做成动态柱状图，核验帧数与柱高。真实数值只在私有端填写。</p><a class="btn-soft" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-chart-pilot" rel="noreferrer" referrerpolicy="no-referrer">打开图表执行单 <span aria-hidden="true">↗</span></a></aside>
         </div>
       </div>
 
@@ -1280,14 +1272,15 @@
       </div>
     </section>
 
+    <section id="library-index" class="section method-field" data-section="all anim edit brain"><div class="sec-head"><div><div class="sec-kicker">03 · SOURCEBOOK</div><h2>资料不是能力。给它一个用途。</h2></div><p>这四层保留原资料库与可浏览条目。目录数量是索引，不代表每个素材都渲过，也不代表商用授权。</p></div><div class="layer-strip"><a href="visual-library-portal/layer-1-assets.html"><small>L01 / REFERENCE</small><strong>找参考</strong><span>找画面、版式和音色；先记来源。</span></a><a href="visual-library-portal/layer-2-director.html"><small>L02 / DIRECTION</small><strong>定规则</strong><span>把参考转成可测的时长、镜头与节奏。</span></a><a href="visual-library-portal/layer-3-engines.html"><small>L03 / ENGINE</small><strong>挑引擎</strong><span>按片型选工具，再用一个样例试跑。</span></a><a href="visual-library-portal/layer-4-delivery.html"><small>L04 / REVIEW</small><strong>做验收</strong><span>分开看技术回执、艺术审片与交接。</span></a></div></section>
     <!-- 03. v2.4 Milestone & Cover OS 99 -->
     <section class="section reveal-on-scroll" id="milestone-v23" data-section="all v23">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">03 · 2026-12-03 可复用工程里程碑（v2.4）</div>
-          <h2>整体工作思路、7 步端到端流程与 Cover OS 99 成果墙</h2>
+          <div class="sec-kicker">04 · ARCHIVE / 作品及封面</div>
+          <h2>看原有作品，也看证据的边界</h2>
         </div>
-        <p>所有画面均来自真实渲染输出（点击任意图片进入 4× 无损缩放检视器）。知识库已三端同步至仓库、M5 Obsidian 与 3TB NAS。</p>
+        <p>以下为原站 v2.4 的作品档案。封面可切比例、静帧可放大；历史数据仅属于对应版本，不是本轮所有工作流的成绩。</p>
       </div>
 
       <div class="v23-grid">
@@ -1307,11 +1300,11 @@
 
         <div class="v23-card">
           <div class="v23-card-head">
-            <h3>V12.5 RELEASE v1.3 Pro 实测成片</h3>
-            <span class="pass-stamp">MiniCPM-V PASS</span>
+            <h3>V12.5 / v1.3 Pro 历史成片抽帧</h3>
+            <span class="pass-stamp">历史作品</span>
           </div>
-          <p>真 2K <code>2560×1440 @60fps</code>，<code>47.07s</code>，<code>-13.7 LUFS</code>，Tom 克隆配音 + Whisper 19 条同步短字幕 + M5 Turbo V2 <code>51.7s</code> 出片，零报错零遮挡。</p>
-          <button class="v23-img-btn" onclick="openLightbox('assets/v12_5-contact-sheet.jpg','V12.5 2K 60fps 编辑部正片抽帧总览（MiniCPM-V-4.7 PASS）')">
+          <p>真 2K <code>2560×1440 @60fps</code>，<code>47.07s</code>，<code>-13.7 LUFS</code>，原档记录含 19 条字幕、M5 渲染时间 <code>51.7s</code>。此处展示静态联系表，不是当前任务的可播放成片。</p>
+          <button class="v23-img-btn" onclick="openLightbox('assets/v12_5-contact-sheet.jpg','V12.5 2K 60fps 编辑部正片抽帧总览（历史成片联系表，非播放器）')">
             <img src="assets/v12_5-contact-sheet.jpg" alt="V12.5 2K60 正片抽帧" loading="lazy" />
           </button>
         </div>
@@ -1319,10 +1312,10 @@
 
       <div class="v23-card" style="margin-bottom:32px;">
         <div class="v23-card-head">
-          <h3>Cover OS 99 · 全部 99 套独立封面全景大师墙（33 秒 4 并发实测跑通）</h3>
+          <h3>Cover OS 99 / 9 个方向，99 套封面</h3>
           <span class="epill">点击图片进入 4× 缩放检视 ↗</span>
         </div>
-        <p>覆盖 9 大赛道 × 11 套独立骨架（抖音爆款 / 潮流高定 / 科技极客 / 电影叙事 / 小红书图文 / 商业财经 / 油管B站 / IP创意 / 生活美学），叠加 <code>gemini-frontend-design</code> + <code>modern-web-guidance</code>（<code>in oklab</code>）+ <code>motion-prompt</code>（支持 <code>--animate</code> 直出 60fps 动态片头）。</p>
+        <p>原站封面索引覆盖 9 大赛道 × 11 套独立骨架（抖音爆款 / 潮流高定 / 科技极客 / 电影叙事 / 小红书图文 / 商业财经 / 油管B站 / IP创意 / 生活美学），叠加 <code>gemini-frontend-design</code> + <code>modern-web-guidance</code>（<code>in oklab</code>）+ <code>motion-prompt</code>（支持 <code>--animate</code> 直出 60fps 动态片头）。</p>
         <button class="v23-img-btn" onclick="openLightbox('assets/gallery-99-master.jpg','OpenCreator Cover OS 99 全景大师墙（11×9 · 99/99 实测跑通）')">
           <img src="assets/gallery-99-master.jpg" alt="Cover OS 99 九十九宫格总览" loading="lazy" />
         </button>
@@ -1330,18 +1323,18 @@
 
       <div class="sec-head" style="margin-bottom:16px;">
         <div>
-          <div class="sec-kicker">端到端 7 步 SOP</div>
+          <div class="sec-kicker">七步制作路线 / 不是七种动画或七个 CLI</div>
           <h2 style="font-size:24px;">参考驱动 → 三底座叠加 → 先声后拍 → 双门禁交付</h2>
         </div>
       </div>
       <div class="v23-steps" style="margin-bottom:36px;">
-        <div class="v23-step"><div class="sn">STEP 01</div><strong>参考采集与蒸馏</strong><span>ego-browser + distill_video + MiniCPM-V 拆解爆款结构</span></div>
-        <div class="v23-step"><div class="sn">STEP 02</div><strong>分镜脚本与 Plan Gate</strong><span>storyboard.json 定义 8 大真实 UI 载体与片头片尾</span></div>
-        <div class="v23-step"><div class="sn">STEP 03</div><strong>先声后拍锁时</strong><span>GPT-SoVITS tom e8 + Whisper + 61 CC0 音效侧链</span></div>
-        <div class="v23-step"><div class="sn">STEP 04</div><strong>M5 Turbo V2 51.7s 极速渲染</strong><span>render.mjs 8 并发 CDP 内存管道 + h264_videotoolbox，支持 --project-dir/--audio 跨项目复用</span></div>
-        <div class="v23-step"><div class="sn">STEP 05</div><strong>Cover OS 99 + 4 端无裁切 CLI</strong><span>render_one.mjs --all-4 --2k 8 秒出齐 3:4 / 4:3 / 16:9 / 1:1 + 2×2 QC 墙</span></div>
-        <div class="v23-step"><div class="sn">STEP 06</div><strong>音视频 + 视觉双门禁</strong><span>audit-video + MiniCPM-V-4.7 + 人工像素复核零瑕疵</span></div>
-        <div class="v23-step"><div class="sn">STEP 07</div><strong>Ego v2 多平台分发与规则固化</strong><span>ego_publish_v2.mjs + md2wechat_builder.mjs + E01–E17 三端与全局 Rule 同步</span></div>
+        <div class="v23-step"><div class="sn">STEP 01</div><strong>参考采集与蒸馏</strong><span>ego-browser + distill_video + MiniCPM-V 拆解爆款结构</span><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#rea-hf">看拆解边界 <span aria-hidden="true">↗</span></a></div>
+        <div class="v23-step"><div class="sn">STEP 02</div><strong>分镜脚本与 Plan Gate</strong><span>storyboard.json 定义 8 大真实 UI 载体与片头片尾</span><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#director-map">查分镜交接 <span aria-hidden="true">↗</span></a></div>
+        <div class="v23-step"><div class="sn">STEP 03</div><strong>先声后拍锁时</strong><span>GPT-SoVITS tom e8 + Whisper + 61 CC0 音效侧链</span><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-finishing">查字幕与时间线 <span aria-hidden="true">↗</span></a></div>
+        <div class="v23-step"><div class="sn">STEP 04</div><strong>M5 Turbo V2 51.7s 极速渲染</strong><span>render.mjs 8 并发 CDP 内存管道 + h264_videotoolbox，支持 --project-dir/--audio 跨项目复用</span><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#operator">看渲染入口 <span aria-hidden="true">↗</span></a></div>
+        <div class="v23-step"><div class="sn">STEP 05</div><strong>Cover OS 99 + 4 端无裁切 CLI</strong><span>render_one.mjs --all-4 --2k 8 秒出齐 3:4 / 4:3 / 16:9 / 1:1 + 2×2 QC 墙</span><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#director-map">核对封面场景 <span aria-hidden="true">↗</span></a></div>
+        <div class="v23-step"><div class="sn">STEP 06</div><strong>音视频 + 视觉双门禁</strong><span>技术测量、视觉抽检、人工审片分别留结论</span><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-finishing">看交付核验 <span aria-hidden="true">↗</span></a></div>
+        <div class="v23-step"><div class="sn">STEP 07</div><strong>Ego v2 多平台分发与规则固化</strong><span>ego_publish_v2.mjs + md2wechat_builder.mjs + 按渠道授权分发；记录适用版本与失败条件</span><a class="scope-link" referrerpolicy="no-referrer" rel="noreferrer" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#handoff">查分发交接 <span aria-hidden="true">↗</span></a></div>
       </div>
 
       <div class="sec-head" style="margin-bottom:16px;">
@@ -1383,8 +1376,8 @@
 
       <div class="sec-head" style="margin-bottom:16px;">
         <div>
-          <div class="sec-kicker">下阶段 5 大高杠杆迭代</div>
-          <h2 style="font-size:24px;">从「靠上线主流」进阶到「头部爆款工业化」</h2>
+          <div class="sec-kicker">v2.4 原始迭代记录 / 非当前进度</div>
+          <h2 style="font-size:24px;">哪些已留作品，哪些仍是目标</h2>
         </div>
       </div>
       <div class="roadmap-list">
@@ -1397,13 +1390,13 @@
     </section>
 
     <!-- 04. Specs & Searchable Pitfalls -->
-    <section class="section reveal-on-scroll" data-section="all brain">
+    <section id="qa-handbook" class="section reveal-on-scroll" data-section="all brain">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">04 · 标准与避坑档案</div>
-          <h2>唯一真相源口径与已固化的 E01–E17 实坑</h2>
+          <div class="sec-kicker">05 · REVIEW / 历史规则与避坑</div>
+          <h2>交付前，查一条最容易出错的规则</h2>
         </div>
-        <p>由 <code>jianying_svip/metrics.py</code> 直读 3TB <code>metrics.json</code>，断网自动回退本地快照。</p>
+        <p>按剪辑、封面或分发检索历史故障。这里是公开的规则快照，不读取你的 3TB，也不证明一次新的渲染已过关。</p>
       </div>
 
       <div class="spec-grid">
@@ -1535,49 +1528,49 @@
       {
         tag: '剪辑工作流', cls: 'orange',
         title: '从素材直接做一条 2K 剪映 SVIP 成片',
-        desc: '自动拆镜、去暗淡黑头、配 34 族免费商用字体与剪映免费时尚云音乐、加防溢边 PNG 小标题卡片，直装剪映并通过 7/7 门禁。',
+        desc: '给已有素材设计一条剪辑线，先确认片型与授权，再决定剪点、字体、音乐。网页不会替你安装草稿。',
         text: '用剪辑工作流帮我做一期新片：素材在 [路径]，主题是 [主题]，先按 Plan Gate 给我分镜节奏、字体和免费可商用 BGM 方案，确认后再装进剪映跑 7/7 门禁。'
       },
       {
         tag: '剪辑精修', cls: 'orange',
         title: '精修已有剪映草稿（新建 A/B 对比版）',
-        desc: '严格保留原草稿不动，新建 A/B 对比版本：升级商用字体与亮香槟金重点句、加高对比 PNG 深底小标题卡片、换免费可商用时尚云音乐。',
+        desc: '在副本上做两版不同节奏或字幕设计；导出前保留可逐项对照的变更记录。',
         text: '基于剪映里的 [草稿名]，保留原稿不动，新建 A/B 两个精修版：升级高级商用字体与金色重点句、加深底卡片小标题、换免费可商用动感云音乐，跑完 7/7 门禁后打开剪映对比。'
       },
       {
         tag: '动画蒸馏', cls: 'blue',
         title: '先用 Moodreel 测量参考动画，再蒸馏成新片',
-        desc: '调用 Moodreel（intake/measure）实测参考片配色、字号、缓动贝塞尔与 BPM 写出 STYLE.md + LEDGER.md，再导出 HyperFrames 生成新片并用 diff 验收。',
+        desc: '先量参考片的配色、节奏与镜头关系，再把规律用到新主题。保留素材来源，分开看识别结果和真正渲出的画面。',
         text: '先用 Moodreel（intake + measure）对这条参考动画 [视频路径] 跑像素级配色、字号、缓动贝塞尔与 BPM 测量，把风格蒸馏成 STYLE.md + LEDGER.md，再导出 HyperFrames 工程按我的主题 [新主题] 生成成片，并用 moodreel diff 逐帧验收。'
       },
       {
         tag: '动画原创', cls: 'blue',
         title: '用 HyperFrames 生成一条高级 MG 动画短片',
-        desc: 'HTML/CSS/GSAP 确定性 GPU 渲染，渲染前先过 animation_gate（安全区 ≥565px / 单行 ≤14 字 / 反黑底连片），成片后跑 audit-video 体检。',
+        desc: '适合动能文字、图解和短片。原创 MG 的 HyperFrames 与中文图表的 Remotion 是两条不同的执行路径。',
         text: '用动画工作流（HyperFrames 主力线）帮我做一条 [30秒] 的竖屏动画短片，主题是 [主题]。先给分镜脚本与视觉方向，过 animation_gate 合规检查后再渲染成片并跑 audit-video 体检。'
       },
       {
         tag: '双线合流', cls: 'green',
         title: '前 5 秒高能动画 Hook + 剪映 SVIP 实拍正片',
-        desc: '先用 HyperFrames 生成高完播前 5 秒开场动画，再经 rendered_clips_to_cut_sheet() 接入 cut_sheet_bridge，与实拍素材一起进剪映精修。',
+        desc: '将设计好的片头与实拍镜头交接给剪辑线。只验证前五秒，不等于整条混合成片已经通过。',
         text: '帮我走双线合流：先用动画线做前 5 秒高能 Hook 开场动画，再通过 cut_sheet_bridge 拼接我的实拍素材 [路径] 进剪映 SVIP 精修封装，统一 -13 LUFS 响度与字幕风格。'
       },
       {
         tag: '跨端对齐 · 豆包专用', cls: 'green',
         title: '让豆包 / WorkBuddy 一键同步反重力统一环境',
-        desc: '不需要在豆包里重复装任何技能！发给豆包（或存入长期记忆），立刻共享 M5 本地引擎、CLI 工具链与 3TB/M5 权威口径。',
-        text: '先读 /Users/tom/Desktop/workspace/OpenCreator/CROSS_AGENT_BOOTSTRAP.md，按里面的 Python 环境、剪辑/动画 CLI 工具、Skill 路径和 3TB/M5 口径与 4 维工程铁律执行任务，不要自己另起炉灶。'
+        desc: '从版本、配置要求和缺失依赖开始交接；不在网页里填写本机路径、账户或密钥。',
+        text: '先读 OpenCreator 的 CROSS_AGENT_BOOTSTRAP.md，按里面的 Python 环境、剪辑/动画 CLI 工具、Skill 路径和 3TB/M5 口径与 4 维工程铁律执行任务，不要自己另起炉灶。'
       },
       {
         tag: 'V12.5 2K60 主力', cls: 'blue',
         title: '用 V12.5 引擎一键生成 2K 60fps 编辑部信息动画',
-        desc: '8 大真实 UI 载体（代码分屏/4卡矩阵/Studio滑块/SRT同步）+ 4-Worker 无损并行渲染 + MiniCPM-V-4.7 自动视觉审片。',
+        desc: '从脚本、锁时旁白到成片逐项验收。历史同名作品的时长与成绩不能作为新一次出片的成绩。',
         text: '使用 projects/opencreator-v12-editorial/ 引擎制作一期 2K 60fps 横屏教程动画，主题是 [主题]，保留统一字体 brand-outro，跑完 scripts/build_v12.sh 后过 audit-video 与 MiniCPM-V-4.7 门禁。'
       },
       {
         tag: 'Cover OS 99', cls: 'green',
         title: '调用 Cover OS 99 定制 2K 封面或 60fps 动态片头',
-        desc: '99 套独立流派任意编号定制标题，叠加 gemini-frontend-design + modern-web-guidance + motion-prompt，支持 3:4 / 16:9 / MP4。',
+        desc: '先选方向和适配画幅，再定标题字数与安全区域。画廊保留历史实例，不把 99 张缩略图计为 99 次新渲染。',
         text: '调用 projects/opencreator-v12-editorial/cover-os-99/render_one.mjs，用编号 [#03 vibe 或任意 1-99 编号] 为我的新视频 [标题] 生成 3:4 抖音 2K 封面与 16:9 2.2秒 60fps 动态片头。'
       }
     ];
@@ -1604,12 +1597,17 @@
       cPrompt.innerHTML = html;
     }
 
+    const sceneContracts = [["实拍素材、用途、平台与时长", "分镜表、镜头顺序、剪辑交接单", "检查素材许可、切点和黑帧；结构检查缺项记跳过，没有 GUI 验证不能记作剪映通过。"], ["已交付草稿的副本与目标差异", "A/B 两版草稿及逐项差异表", "保留原稿；相同输入逐项检查文字溢出、声音和画幅。"], ["获准使用的参考片和全新主题", "参考拆解表、独立的新分镜", "纹理镜头和纯色镜头分别验切点；纯色转场可能漏检。不挪用原片素材。"], ["主题、目标时长、画幅和观众", "镜头脚本与实渲样片", "先做小样。比较真实帧数、安全区与视觉意图；图表走专用执行单。"], ["实拍片段、片头主题及切入位置", "动画 Hook、镜头对照表、拼接验证", "返回剪辑工程重开一次，不能把单独片头的成功记作整片成功。"], ["目标环境与需要复现的工作流版本", "跨端交接单、缺项列表", "核对版本和依赖；复制指令不等于已同步，更不代表授权。"], ["主题、旁白、字幕及宽屏目标时长", "2K60 交付片、测量回执", "逐项检查帧数、字幕位置、音频和文件校验值；艺术审片另记。"], ["标题、封面编号及平台比例", "封面组或指定动态片头", "检查每种比例是否裁字；展示墙不是 99 套全部复验。"]];
+    const sceneEvidence = [["mg-finishing", "核对剪辑交接边界"], ["mg-finishing", "核对工程重开和导出"], ["rea-hf", "看参考拆镜的实测与漏检"], ["proof-motion", "看实际动效小样"], ["production-lanes", "看混合产线边界"], ["handoff", "查看交接清单"], ["operator", "查渲染与验收命令"], ["director-map", "核对封面场景与验收范围"]];
     function loadWorkbench(idx) {
       activePromptIdx = idx;
       const p = PROMPTS[idx];
       cTag.textContent = p.tag;
       cTag.className = 'wb-pill ' + p.cls;
       cTitle.textContent = p.title;
+      const sr=document.getElementById('scene-receipt');sr.href='https://opencreator-capability-studio.solidjive64.chatgpt.site/#'+sceneEvidence[idx][0];sr.textContent=sceneEvidence[idx][1]+' ↗';
+      const dl=document.getElementById('task-contract'); dl.replaceChildren();
+      ['准备','交付','如何验收'].forEach((name,k)=>{const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=sceneContracts[idx][k];row.append(dt,dd);dl.append(row);});
       cDesc.textContent = p.desc;
 
       const matches = [...new Set([...p.text.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]))];
@@ -1620,7 +1618,7 @@
         const lbl = document.createElement('label');
         lbl.textContent = name;
         const inp = document.createElement('input');
-        inp.type = 'text';
+        inp.type = 'text'; inp.id='oc-var-'+idx+'-'+wbVars.children.length; lbl.htmlFor=inp.id;
         inp.placeholder = `输入 ${name}...`;
         inp.value = varValues[name] || '';
         inp.addEventListener('input', () => {
@@ -1695,6 +1693,10 @@
       });
     });
 
+    document.querySelectorAll('.editor-index a,.hero-cta a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const el=document.getElementById(a.hash.slice(1)); if(!el || !el.classList.contains('hidden'))return;
+      e.preventDefault(); navBtns.forEach(b=>b.classList.toggle('active',b.dataset.view==='all')); sections.forEach(sc=>sc.classList.remove('hidden'));panels.forEach(panel=>{panel.classList.remove('hidden');panel.parentElement.style.gridTemplateColumns='';}); location.hash=a.hash; el.scrollIntoView();
+    }));
     // 7. Searchable Pitfalls (E01-E17)
     const pitfallSearch = document.getElementById('pitfall-search');
     const pitfallItems = document.querySelectorAll('#pitfall-list li');
