@@ -1089,6 +1089,15 @@
   .editor-index a:hover,.layer-strip a:hover{background:var(--paper-muted)}#workbench-sec,#library-index,#production,#milestone-v23,#qa-handbook{scroll-margin-top:6rem}
   @media(max-width:740px){.hero h1{font-size:clamp(39px,9vw,52px)}.editor-index{grid-template-columns:repeat(3,1fr)}.editor-index a{padding:9px 5px}.layer-strip{grid-template-columns:1fr 1fr}.layer-strip a{padding:12px 8px}.layer-strip a:nth-child(3){border-left:none}.hero-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi-item strong{font-size:26px}.kpi-item span{font-size:11px}}
 
+  /* Public proof notes summarize scope; private receipts remain on the capability site. */
+  .proof-brief{margin:22px 0;padding:18px 0 12px;border-block:1px solid var(--rule-strong);scroll-margin-top:6rem}
+  .proof-brief h3{font:700 clamp(22px,3vw,32px)/1.35 var(--font-serif);margin:4px 0 14px;color:var(--ink)}
+  .proof-brief dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+  .proof-brief dt{font-size:14px;font-weight:750;color:var(--ink)}
+  .proof-brief dd{margin:5px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2)}
+  .proof-links{display:flex;flex-wrap:wrap;gap:2px 20px;margin:10px 0 0}
+  #mg-chart-entry .proof-jump{display:block;width:fit-content;margin:10px 0 0}
+  @media(max-width:740px){.proof-brief dl{grid-template-columns:1fr;gap:12px}.proof-links{gap:2px 14px}}
   </style>
 </head>
 <body>
@@ -1253,9 +1262,23 @@
             <span class="epill">E-ANI · 2D 骨骼 IK + Rhubarb</span>
             <span class="epill">图像底稿 / 素材准备</span>
           </div>
-          <aside class="mg-chart-pilot" id="mg-chart-entry"><div class="sec-kicker">PILOT 01 / 数据 → 动画</div><h4>中文数据图表</h4><p>将分类和值做成动态柱状图，核验帧数与柱高。真实数值只在私有端填写。</p><a class="btn-soft" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-chart-pilot" rel="noreferrer" referrerpolicy="no-referrer">打开图表执行单 <span aria-hidden="true">↗</span></a></aside>
+          <aside class="mg-chart-pilot" id="mg-chart-entry"><div class="sec-kicker">PILOT 01 / 数据 → 动画</div><h4>中文数据图表</h4><p>将分类和值做成动态柱状图，核验帧数与柱高。真实数值只在私有端填写。</p><a class="btn-soft" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-chart-pilot" rel="noreferrer" referrerpolicy="no-referrer">打开图表执行单 <span aria-hidden="true">↗</span></a><a class="scope-link proof-jump" href="#production-proof-brief">看本期实跑摘要 ↓</a></aside>
         </div>
       </div>
+
+      <section id="production-proof-brief" class="proof-brief" aria-labelledby="proof-brief-heading">
+        <div class="sec-kicker">实跑手记 · 12 月 11 日</div>
+        <h3 id="proof-brief-heading">哪些已经跑过，哪些还要审？</h3>
+        <dl>
+          <div><dt>18 / 21 组 · 局部验证</dt><dd>21 个归档组里，18 组至少跑过一项功能测试。这不是 18 条完整产线通过验收。</dd></div>
+          <div><dt>5 条路线 · 动画预览</dt><dd>V13–V17 五条路线均已生成 30 fps 预览。可以核对动作与转场，不是可发布的成片。</dd></div>
+          <div><dt>剪辑与声音 · 分开验</dt><dd>已制作素材节奏 A/B 对照；V12 混音通过数值检查。节奏取舍与听感仍待人工审片。</dd></div>
+        </dl>
+        <nav class="proof-links" aria-label="前往私有工作台核对记录">
+          <a class="scope-link" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#production-lanes" referrerpolicy="no-referrer" rel="noreferrer">私有工作台：核对产线实跑范围 ↗</a>
+          <a class="scope-link" href="https://opencreator-capability-studio.solidjive64.chatgpt.site/#mg-finishing" referrerpolicy="no-referrer" rel="noreferrer">私有工作台：核对后期交接 ↗</a>
+        </nav>
+      </section>
 
       <div class="bridge-ribbon">
         <div class="bridge-node"><strong>1. rea-video 逐镜拆解</strong><span>三路判定实拍 / AI / 代码，剥离人声配乐</span></div>
